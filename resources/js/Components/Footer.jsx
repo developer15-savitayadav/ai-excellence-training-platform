@@ -1,4 +1,4 @@
-import { Link } from "@inertiajs/react";
+import { Link, useForm } from "@inertiajs/react";
 import { Sparkles } from "lucide-react";
 
 function FacebookIcon() {
@@ -51,6 +51,18 @@ const socialLinks = [
 ];
 
 export default function Footer() {
+    const newsletter = useForm({
+        email: "",
+    });
+
+    const submitNewsletter = (e) => {
+        e.preventDefault();
+        newsletter.post("/newsletter/subscribe", {
+            preserveScroll: true,
+            onSuccess: () => newsletter.reset("email"),
+        });
+    };
+
     return (
         <footer className="bg-[#070d0d] text-white border-t border-white/5">
             <div className="mx-auto max-w-[1200px] px-5 py-16">
@@ -68,17 +80,39 @@ export default function Footer() {
                             Sign up for our newsletter today.
                         </h3>
 
-                        <div className="flex flex-col gap-2 rounded-[8px] border border-white/20 bg-white/5 lg:flex-row">
-                            <input
-                                type="email"
-                                placeholder="Your email"
-                                className="min-w-0 flex-1 px-4 py-2.5 text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-[#982cdc]/50 transition-colors"
-                            />
+                        <form onSubmit={submitNewsletter} className="space-y-2">
+                            <div className="flex flex-col gap-2 rounded-[8px] border border-white/20 bg-white/5 lg:flex-row">
+                                <input
+                                    type="email"
+                                    name="email"
+                                    value={newsletter.data.email}
+                                    onChange={(e) => newsletter.setData("email", e.target.value)}
+                                    placeholder="Your email"
+                                    required
+                                    className="min-w-0 flex-1 px-4 py-2.5 text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-[#982cdc]/50 transition-colors"
+                                    aria-label="Email address"
+                                />
 
-                            <button className="rounded-[8px] bg-[linear-gradient(60deg,#982cdc,#eec369)] px-6 py-2.5 text-sm font-semibold text-white hover:opacity-90 transition-opacity">
-                                Subscribe
-                            </button>
-                        </div>
+                                <button
+                                    type="submit"
+                                    disabled={newsletter.processing}
+                                    className="rounded-[8px] bg-[linear-gradient(60deg,#982cdc,#eec369)] px-6 py-2.5 text-sm font-semibold text-white hover:opacity-90 transition-opacity disabled:cursor-not-allowed disabled:opacity-60"
+                                >
+                                    {newsletter.processing ? "Subscribing..." : "Subscribe"}
+                                </button>
+                            </div>
+
+                            {newsletter.errors.email && (
+                                <p className="text-xs text-red-400" role="alert">
+                                    {newsletter.errors.email}
+                                </p>
+                            )}
+                            {newsletter.recentlySuccessful && (
+                                <p className="text-xs text-emerald-400" role="status">
+                                    Thanks for subscribing! You&apos;ll receive our updates soon.
+                                </p>
+                            )}
+                        </form>
 
                         <p className="text-xs text-white/40 mt-2">
                             No spam, Just valued update.

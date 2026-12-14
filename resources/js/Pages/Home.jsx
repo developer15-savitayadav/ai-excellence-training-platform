@@ -163,7 +163,7 @@ const whyChoose = [
         title: "Real Projects, Real Stakes",
         description:
             "Every program ends with something you can actually show: a deployed machine learning model, a live ad campaign run with a real budget, or a working AI assistant. Not a certificate with nothing behind it.",
-        image: "/assets/images/whychoose1.avif",
+        image: "/assets/images/whychoose5.png",
     },
     {
         number: "02",
@@ -191,7 +191,7 @@ const whyChoose = [
         title: "Fees a Lucknow family can plan around.",
         description:
             "No-cost EMI on all Professional and Career programs. Scholarships for women in tech and merit-based entrance test scholarships up to 25%.",
-        image: "/assets/images/whychoose4.avif",
+        image: "/assets/images/fees.png",
     },
 ];
 const learners = [
@@ -846,6 +846,8 @@ export default function Home() {
             <div className="home-fonts min-h-screen overflow-hidden bg-[#f5f5f2] text-[#080909]">
                 {/* HERO */}
                 <section className="relative flex min-h-[610px] items-center justify-center overflow-hidden px-5 pb-16 pt-16 bg-[#f5f5f2]">
+                    <div class="hero-glow" aria-hidden="true"></div>
+                    <div class="hero-grid" aria-hidden="true"></div>
                     <div className="absolute left-1/2 top-0 h-[420px] w-[650px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(152,44,220,.15),transparent_68%)] blur-3xl" />
                     <div className="absolute right-0 bottom-0 h-[300px] w-[400px] rounded-full bg-[radial-gradient(circle,rgba(238,195,105,.12),transparent_68%)] blur-3xl" />
 
@@ -1078,6 +1080,10 @@ export default function Home() {
                     bg-[linear-gradient(145deg,#982cdc_0%,#8d35c5_35%,#c27ac0_62%,#eec369_100%)]
                 "
                             >
+                                <span
+                                    class="number-ring"
+                                    aria-hidden="true"
+                                ></span>
                                 <div className="flex items-start gap-3">
                                     <span className="text-[clamp(48px,6vw,64px)] font-bold leading-none tracking-[-0.04em] text-white">
                                         500K
@@ -1162,35 +1168,29 @@ export default function Home() {
                                 Our Programs at a Glance
                             </h2>
 
-                            <div className="mt-6 flex flex-wrap justify-center gap-3">
-                                {courseTabs.map((tab) => {
-                                    const active = offerTab === tab.id;
-                                    return (
-                                        <button
-                                            key={tab.id}
-                                            type="button"
-                                            onClick={() => setOfferTab(tab.id)}
-                                            aria-pressed={active}
-                                            className={`inline-flex flex-col items-center gap-0 rounded-md border px-10 py-2 text-lg font-bold transition-all duration-300 ${
-                                                active
-                                                    ? "border-black bg-black text-white shadow-[0_10px_25px_-8px_rgba(0,0,0,.4)]"
-                                                    : "border-black/10 bg-white text-black hover:border-black/30"
-                                            }`}
-                                        >
-                                            {tab.label}
-
-                                            <span
-                                                className={`text-[16px] italic ${
+                            <div className="mt-6 flex justify-center px-4">
+                                <div className="inline-flex max-w-full items-center gap-1 overflow-x-auto rounded-full border border-black/5 bg-[#ebe6dc] p-1.5">
+                                    {courseTabs.map((tab) => {
+                                        const active = offerTab === tab.id;
+                                        return (
+                                            <button
+                                                key={tab.id}
+                                                type="button"
+                                                onClick={() =>
+                                                    setOfferTab(tab.id)
+                                                }
+                                                aria-pressed={active}
+                                                className={`shrink-0 whitespace-nowrap rounded-full px-5 py-3 text-sm transition-all duration-300 ${
                                                     active
-                                                        ? "text-white/50"
-                                                        : "text-black/40"
+                                                        ? "bg-[#111] font-bold text-white shadow-[0_8px_18px_-8px_rgba(0,0,0,.5)]"
+                                                        : "font-medium text-black/60 hover:bg-black/5 hover:text-black"
                                                 }`}
                                             >
-                                                {tab.duration}
-                                            </span>
-                                        </button>
-                                    );
-                                })}
+                                                {tab.label} ({tab.duration})
+                                            </button>
+                                        );
+                                    })}
+                                </div>
                             </div>
                         </div>
 
@@ -1361,7 +1361,7 @@ export default function Home() {
                                     style={{
                                         transitionDelay: `${index * 90}ms`,
                                     }}
-                                    className={`group relative flex flex-col items-start gap-4 overflow-hidden border-b border-black/5 py-6 pl-1 pr-2 transition-all duration-700 ease-out sm:grid sm:grid-cols-[28px_220px_1fr_44px] sm:items-center sm:gap-8 sm:py-7 sm:pl-2 sm:pr-4 ${
+                                    className={`group relative flex flex-col items-start gap-4  border-b border-black/5 py-6 pl-1 pr-2 transition-all duration-700 ease-out sm:grid sm:grid-cols-[28px_220px_1fr_44px] sm:items-center sm:gap-8 sm:py-7 sm:pl-2 sm:pr-4 ${
                                         whyInView
                                             ? "translate-y-0 opacity-100"
                                             : "translate-y-6 opacity-0"
@@ -1375,12 +1375,12 @@ export default function Home() {
                                         {item.title}
                                     </h3>
 
-                                    <p className="text-[14px] leading-[1.6] text-black">
+                                    <p className="text-[18px] leading-[1.6] text-black">
                                         {item.description}
                                     </p>
 
                                     {/* Hover preview thumbnail */}
-                                    <div className="pointer-events-none absolute left-1/2 top-1/2 z-10 hidden h-20 w-32 -translate-x-1/2 -translate-y-1/2 scale-90 overflow-hidden rounded-lg opacity-0 shadow-[0_15px_35px_-8px_rgba(0,0,0,.4)] transition-all duration-300 ease-out group-hover:scale-100 group-hover:opacity-100 lg:block">
+                                    <div className="pointer-events-none absolute left-1/2 top-1/2 z-10 hidden h-[200px] w-[180px] -translate-x-1/2 -translate-y-1/2 rotate-0 scale-90 overflow-hidden rounded-lg opacity-0 shadow-[0_15px_35px_-8px_rgba(0,0,0,.4)] transition-all duration-300 ease-out group-hover:rotate-[4deg] group-hover:scale-100 group-hover:opacity-100 lg:block">
                                         <img
                                             src={item.image}
                                             alt=""
@@ -1485,51 +1485,49 @@ export default function Home() {
                             className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"
                         >
                             {learners.map((learner, index) => (
-                                <div
-                                    key={learner.title}
-                                    className="group relative flex min-h-[350px] flex-col rounded-2xl border border-white/[0.07] bg-[#0f1616] transition-all duration-500 ease-out hover:-translate-y-1.5 hover:rotate-[9deg] hover:border-white/20 hover:bg-white hover:shadow-[0_2px_55px_rgba(255,255,255,0.35)]"
-                                >
-                                    {/* Top — image */}
-                                    <div className="relative mx-6 mt-6">
-                                        <div className="relative h-[150px] overflow-hidden rounded-xl">
-                                            <img
-                                                src={learner.image}
-                                                alt={learner.title}
-                                                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                                            />
+                                // Wrapper: fade-up aur hover detect karta hai, khud hover par hilta nahi
+                                <div key={learner.title} className="group flex">
+                                    <div className="relative flex min-h-[350px] w-full flex-col rounded-2xl border border-white/[0.07] bg-[#0f1616] transition-all duration-1000 ease-in-out group-hover:-translate-y-1.5 group-hover:rotate-[9deg] group-hover:border-white/20 group-hover:bg-white group-hover:shadow-[0_2px_55px_rgba(255,255,255,0.35)]">
+                                        {/* Top: image */}
+                                        <div className="relative mx-6 mt-6">
+                                            <div className="relative h-[150px] overflow-hidden rounded-xl">
+                                                <img
+                                                    src={learner.image}
+                                                    alt={learner.title}
+                                                    className="h-full w-full object-cover transition-transform duration-1000 ease-in-out group-hover:scale-105"
+                                                />
+                                                <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(7,13,13,0)_55%,rgba(7,13,13,0.5))]" />
+                                            </div>
 
-                                            {/* Subtle overlay for visibility */}
-                                            <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(7,13,13,0)_55%,rgba(7,13,13,0.5))]" />
-                                        </div>
-
-                                        {/* Floating icon badge overlapping the image edge */}
-                                        <span className="absolute left-[8px] top-[8px] flex h-12 w-12 items-center justify-center rounded-full border border-white/10 bg-white text-[#0f1616] shadow-[0_8px_20px_rgba(0,0,0,0.35)] transition-all duration-300 group-hover:border-black/10 group-hover:bg-black group-hover:text-white">
-                                            <learner.icon
-                                                size={22}
-                                                strokeWidth={1.75}
-                                            />
-                                        </span>
-                                    </div>
-
-                                    {/* Bottom — content */}
-                                    <div className="relative z-10 flex flex-1 flex-col px-6 pb-6 pt-8">
-                                        <div className="mt-auto flex items-baseline justify-between gap-3">
-                                            <h3 className="text-[17px] font-semibold leading-snug tracking-[-0.02em] transition-colors duration-300 group-hover:text-black">
-                                                {learner.title}{" "}
-                                                {learner.subtitle}
-                                            </h3>
-
-                                            <span className="shrink-0 font-mono text-xs text-white/25 transition-colors duration-300 group-hover:text-black/30">
-                                                {String(index + 1).padStart(
-                                                    2,
-                                                    "0",
-                                                )}
+                                            {/* Icon badge */}
+                                            <span className="absolute left-[8px] top-[8px] flex h-12 w-12 items-center justify-center rounded-full border border-white/10 bg-white text-[#0f1616] shadow-[0_8px_20px_rgba(0,0,0,0.35)] transition-all duration-1000 ease-in-out group-hover:border-black/10 group-hover:bg-black group-hover:text-white">
+                                                <learner.icon
+                                                    size={22}
+                                                    strokeWidth={1.75}
+                                                />
                                             </span>
                                         </div>
 
-                                        <p className="mt-2.5 text-[13px] leading-[1.65] text-white/45 transition-colors duration-300 group-hover:text-black/55">
-                                            {learner.description}
-                                        </p>
+                                        {/* Bottom: content */}
+                                        <div className="relative z-10 flex flex-1 flex-col px-6 pb-6 pt-8">
+                                            <div className="mt-auto flex items-baseline justify-between gap-3">
+                                                <h3 className="text-[17px] font-semibold leading-snug tracking-[-0.02em] transition-colors duration-1000 ease-in-out group-hover:text-black">
+                                                    {learner.title}{" "}
+                                                    {learner.subtitle}
+                                                </h3>
+
+                                                <span className="shrink-0 font-mono text-xs text-white/25 transition-colors duration-1000 ease-in-out group-hover:text-black/30">
+                                                    {String(index + 1).padStart(
+                                                        2,
+                                                        "0",
+                                                    )}
+                                                </span>
+                                            </div>
+
+                                            <p className="mt-2.5 text-[13px] leading-[1.65] text-white/45 transition-colors duration-1000 ease-in-out group-hover:text-black/55">
+                                                {learner.description}
+                                            </p>
+                                        </div>
                                     </div>
                                 </div>
                             ))}
@@ -1614,7 +1612,7 @@ export default function Home() {
                         </div>
 
                         <div className="mt-8 flex justify-center lg:mt-10">
-                            <Link href="/testimonials" className=" btn-main">
+                            <Link href="/career" className=" btn-main">
                                 View More
                                 <svg
                                     className="w-5 h-5 transition-transform group-hover:translate-x-1"

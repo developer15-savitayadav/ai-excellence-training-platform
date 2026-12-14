@@ -70,7 +70,7 @@ export const PROGRAMS = [
         upgradeBenefit:
             "Your full course fee is adjusted against any Professional or Career program if you enrol within 60 days.",
         batchNote: "New batch starts every month",
-        ctas: [{ label: "Enrol Now", href: "/contact" }],
+        ctas: [{ label: "Enroll Now", href: "/contact" }],
     },
     {
         slug: "python-programming-foundation",
@@ -99,7 +99,7 @@ export const PROGRAMS = [
             "Two mini projects on your own GitHub profile — for example, an expense tracker and a data-cleaning tool.",
         upgradeBenefit:
             "This course is the recommended prerequisite for our Advanced Diploma and Career Track. Enrol in either within 60 days and your full course fee is adjusted against the fee.",
-        ctas: [{ label: "Enrol Now", href: "/contact" }],
+        ctas: [{ label: "Enroll Now", href: "/contact" }],
     },
     {
         slug: "generative-ai-prompt-engineering",
@@ -126,7 +126,7 @@ export const PROGRAMS = [
         outcome:
             "One deployed custom AI assistant and a freelance portfolio page ready to share with clients.",
         seatsNote: "Limited to 25 seats per batch",
-        ctas: [{ label: "Enrol Now", href: "/contact" }],
+        ctas: [{ label: "Enroll Now", href: "/contact" }],
     },
     {
         slug: "ai-for-business",
@@ -216,7 +216,7 @@ export const PROGRAMS = [
             "Lifetime batch re-attendance",
         ],
         ctas: [
-            { label: "Enrol Now", href: "/contact" },
+            { label: "Enroll Now", href: "/contact" },
             { label: "Book a Free Demo Class", href: "/contact" },
         ],
     },
@@ -238,7 +238,7 @@ export const PROGRAMS = [
             "Python for data work, Pandas and NumPy, data cleaning and transformation, SQL, visualisation with Matplotlib and Power BI, descriptive statistics, dashboards and business reporting.",
         outcome:
             "A portfolio of analysis projects and dashboards on GitHub, plus the full Professional career services package.",
-        ctas: [{ label: "Enrol Now", href: "/contact" }],
+        ctas: [{ label: "Enroll Now", href: "/contact" }],
     },
     {
         slug: "applied-machine-learning",
@@ -268,7 +268,7 @@ export const PROGRAMS = [
         outcome:
             "A deployed capstone model and a GitHub portfolio, plus the full Professional career services package.",
         ctas: [
-            { label: "Enrol Now", href: "/contact" },
+            { label: "Enroll Now", href: "/contact" },
             { label: "Take the Free Entrance Test", href: "/contact" },
         ],
     },

@@ -93,7 +93,7 @@ class CourseSeeder extends Seeder
                 'image' => '/assets/images/python-course.png',
                 'takeaway' => 'Two mini projects on your own GitHub profile — for example, an expense tracker and a data-cleaning tool.',
                 'upgrade' => 'This course is the recommended prerequisite for our Advanced Diploma and Career Track. Enrol in either within 60 days and your full course fee is adjusted against the fee.',
-                'cta' => 'Enrol Now',
+                'cta' => 'Enroll Now',
                 'cta_note' => 'Next batch starts [DATE] · [Classroom] · No prior coding experience needed',
                 'learning' => [
                     'Getting Started— Installation, IDEs, variables, data types, input/output, operators',
@@ -117,7 +117,7 @@ class CourseSeeder extends Seeder
                 'for_whom' => 'Working professionals, marketers, content creators, freelancers and anyone who wants to build and sell AI-powered workflows.',
                 'image' => '/assets/images/generative-ai-prompt-engineering.png',
                 'takeaway' => 'One deployed custom AI assistant and a freelance portfolio page ready to share with clients.',
-                'cta' => 'Enrol Now',
+                'cta' => 'Enroll Now',
                 'cta_note' => 'Batch Starts [DATE]',
                 'learning' => [
                     'LLM foundations — tokens, context windows, temperature, why models hallucinate',
@@ -199,7 +199,7 @@ class CourseSeeder extends Seeder
                 'emi' => true,
                 'for_whom' => 'Graduates, freshers, business owners and anyone targeting agency, brand or freelance marketing roles.',
                 'image' => '/assets/images/ai-hero-robot.png',
-                'cta' => 'Enrol Now',
+                'cta' => 'Enroll Now',
                 'cta_note' => 'Book a Free Demo Class',
                 'difference' => 'You run a live ad campaign with a real ad budget funded by the academy, and graduate with a complete case study you can show any employer or client.',
                 'learning' => [
@@ -236,7 +236,7 @@ class CourseSeeder extends Seeder
                 'for_whom' => 'Graduates from any stream, commerce and finance professionals, and freshers targeting data analyst, business analyst or MIS roles.',
                 'image' => '/assets/images/python-course.png',
                 'takeaway' => 'A portfolio of analysis projects and dashboards on GitHub, plus the full Professional career services package.',
-                'cta' => 'Enrol Now',
+                'cta' => 'Enroll Now',
                 'learning' => [
                     'Python for data work',
                     'Pandas and NumPy',
@@ -262,7 +262,7 @@ class CourseSeeder extends Seeder
                 'image' => '/assets/images/ai-hero-robot.png',
                 'prerequisite' => 'Python Foundation or our entrance test',
                 'takeaway' => 'A deployed capstone model and a GitHub portfolio, plus the full Professional career services package.',
-                'cta' => 'Enrol Now',
+                'cta' => 'Enroll Now',
                 'cta_note' => 'Take the Free Entrance Test',
                 'learning' => [
                     'Math intuition — statistics, probability and linear algebra essentials, without heavy theory',

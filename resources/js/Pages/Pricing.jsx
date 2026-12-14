@@ -136,7 +136,7 @@ export default function Pricing() {
                 <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/3 h-[500px] w-[700px] rounded-full bg-violet/15 blur-[120px] pointer-events-none" />
 
                 <div className="relative z-10 mx-auto max-w-[1240px] px-6 text-center">
-                    <EyeBrow>PRICING_</EyeBrow>
+                    <EyeBrow>PRICING</EyeBrow>
                     <h2 className="font-display text-[clamp(1.75rem,4vw,3rem)] font-semibold leading-tight text-body">
                         Simple, Transparent Pricing
                     </h2>

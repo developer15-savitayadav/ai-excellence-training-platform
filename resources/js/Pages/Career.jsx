@@ -268,15 +268,16 @@ export default function Career() {
                             </p>
 
                             <div className="career-hero-actions mt-7 flex flex-wrap gap-3">
-                                <Link href="/enroll" className="btn-main">
-                                    Enrol Now
+                                <Link href="/contact" className="btn-main">
+                                    Enroll Now
                                 </Link>
-                                <Link
-                                    href="/curriculum"
-                                    className="rounded-full bg-black px-7 py-3.5 text-sm font-semibold text-white hover:bg-black/80 hover:-translate-y-0.5 transition-all duration-300"
+                                <a
+                                    href="/assets/docx/ai-tools-mastery-curriculum.pdf"
+                                    download
+                                    className="rounded-full bg-black px-7 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-black/80"
                                 >
                                     Download Curriculum
-                                </Link>
+                                </a>
                             </div>
                         </div>
 
@@ -445,10 +446,10 @@ export default function Career() {
                                     The Resume Building Module
                                 </h2>
                                 <Link
-                                    href="/enroll"
+                                    href="/contact"
                                     className="resume-btn mt-6 btn-main"
                                 >
-                                    Enrol Now
+                                    Enroll Now
                                 </Link>
                             </div>
                             {/* Right: step grid */}

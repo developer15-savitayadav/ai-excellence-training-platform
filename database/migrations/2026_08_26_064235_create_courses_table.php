@@ -28,7 +28,7 @@ return new class extends Migration
             $table->string('prerequisite')->nullable();
             $table->text('takeaway')->nullable();
             $table->text('upgrade')->nullable();
-            $table->string('cta')->default('Enrol Now');
+            $table->string('cta')->default('Enroll Now');
             $table->string('cta_note')->nullable();
             $table->text('difference')->nullable();
             $table->text('why_it_matters')->nullable();

@@ -67,16 +67,16 @@ const BUNDLES = [
         description:
             "Start with Python fundamentals and fast-track into our flagship AI & ML diploma — bundled savings available.",
         accent: "lime",
-        image: "/assets/images/python-package.png",
+        image: "/assets/images/pyhtonCombo 1.png",
         href: "/contact",
     },
     {
         tag: "MARKETER COMBO",
         name: "Generative AI & Prompt Engineering + Digital Marketing with AI",
         description:
-            "Master prompt engineering and apply it directly to AI-powered marketing — bundled savings available.",
+        "Master prompt engineering and apply it directly to AI-powered marketing — bundled savings available.",
         accent: "violet",
-        image: "/assets/images/generative-ai-package.png",
+        image: "/assets/images/marketerCombo.png",
         href: "/contact",
     },
 ];
@@ -258,7 +258,7 @@ export default function Fee() {
                             href="/contact"
                             className="rounded-full bg-[linear-gradient(60deg,#eec369,#982cdc)] px-8 py-3.5 text-sm font-semibold text-white shadow-[0_6px_20px_rgba(152,44,220,.25)] hover:shadow-[0_10px_28px_rgba(152,44,220,.38)] hover:-translate-y-0.5 transition-all duration-300"
                         >
-                            Enrol Now
+                            Enroll Now
                         </Link>
                     </div>
                 </div>

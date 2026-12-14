@@ -149,7 +149,7 @@ function SidebarContent({ user, navigation, pathname, onNavigate }) {
                 <button
                     type="button"
                     onClick={logout}
-                    className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-muted transition-colors hover:bg-rose-50 hover:text-danger"
+                    className="flex cursor-pointer w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-muted transition-colors hover:bg-rose-50 hover:text-danger"
                 >
                     <LogOut className="h-[18px] w-[18px]" strokeWidth={1.8} />
                     Log out
@@ -338,7 +338,7 @@ export default function DashboardLayout({ children, navigation: customNavigation
                                     <button
                                         type="button"
                                         onClick={() => router.post('/logout')}
-                                        className="flex w-full items-center gap-2.5 px-4 py-2.5 text-sm text-muted hover:bg-rose-50 hover:text-danger"
+                                        className="flex cursor-pointer w-full items-center gap-2.5 px-4 py-2.5 text-sm text-muted hover:bg-rose-50 hover:text-danger"
                                     >
                                         <LogOut className="h-4 w-4" /> Log out
                                     </button>

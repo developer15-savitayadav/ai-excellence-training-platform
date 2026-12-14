@@ -608,7 +608,7 @@ export default function CoursesIndex() {
 
                             return (
                                 <RevealDiv>
-                                    <div className="relative h-[325px] sm:h-[360px] lg:h-[325px] overflow-hidden rounded-[18px] group cursor-pointer">
+                                    <div className="relative h-[325px] sm:h-[360px] lg:h-[325px] overflow-hidden rounded-[18px] group ">
                                         <img
                                             src={student?.img}
                                             alt="Students"
@@ -812,7 +812,7 @@ export default function CoursesIndex() {
                 {/* ═══════════════ TOOLS MARQUEE ═══════════════ */}
                 <section className="bg-ink border-y border-black/[0.06] overflow-hidden">
                     <RevealDiv>
-                        <div className="py-16 sm:py-20 text-center">
+                        <div className="py-10 sm:py-10 text-center">
                             <EyeBrow>TOOLS</EyeBrow>
 
                             <h2 className="font-display text-[clamp(2rem,4vw,2.7rem)] font-bold tracking-[-0.04em] text-black">
@@ -839,7 +839,7 @@ export default function CoursesIndex() {
                                                     alt={tool}
                                                     loading="lazy"
                                                     title={tool}
-                                                    className="w-28 h-12 sm:w-28 sm:h-16 rounded-xl object-contain grayscale opacity-40 hover:grayscale-0 hover:opacity-100 transition-all duration-300 cursor-default"
+                                                   className="h-14 w-28 cursor-default object-contain opacity-70 grayscale transition-all duration-300 hover:scale-110 hover:opacity-100 hover:grayscale-0 sm:h-16 sm:w-36"
                                                 />
                                             )}
                                             {i < TOOLS.length - 1 && (
@@ -937,12 +937,12 @@ export default function CoursesIndex() {
                                 <Link href="/contact" className="btn-cta">
                                     Book Free Counselling
                                 </Link>
-                                <Link
+                                {/* <Link
                                     href="/offline-courses"
                                     className="rounded-full border border-white/15 bg-white/5 px-8 py-3.5 text-sm font-semibold text-white backdrop-blur-sm transition-all duration-300 hover:bg-white/10 hover:border-white/25 hover:-translate-y-0.5"
                                 >
                                     View Offline Batches
-                                </Link>
+                                </Link> */}
                             </div>
                         </RevealDiv>
                     </div>

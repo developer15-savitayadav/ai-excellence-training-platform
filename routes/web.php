@@ -1,4 +1,6 @@
 <?php
+use Inertia\Inertia;
+use App\Models\Course;
 
 use App\Http\Controllers\AboutController;
 use App\Http\Controllers\Admin\CertificateAdminController;
@@ -12,6 +14,7 @@ use App\Http\Controllers\CareerController;
 use App\Http\Controllers\CertificateController;
 use App\Http\Controllers\CertificatePdfController;
 use App\Http\Controllers\ContactController;
+use App\Http\Controllers\NewsletterController;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\FeeController;
@@ -47,10 +50,11 @@ Route::get('/resources', [ResourceController::class, 'index'])->name('resources.
 Route::get('/resources/{slug}', [ResourceController::class, 'show'])->name('resources.show');
 Route::get('/contact', [ContactController::class, 'index'])->name('contact');
 Route::post('/contact', [ContactController::class, 'store'])->name('contact.store');
+Route::post('/newsletter/subscribe', [NewsletterController::class, 'store'])->name('newsletter.subscribe');
 Route::get('/fee', [FeeController::class, 'index'])->name('fee');
 Route::get('/programmes', [ProgrammesController::class, 'index'])->name('programmes');
 Route::get('/career', [CareerController::class, 'index'])->name('career');
-Route::get('/offline-courses', [OfflineCoursesController::class, 'index'])->name('offline-courses');
+// Route::get('/offline-courses', [OfflineCoursesController::class, 'index'])->name('offline-courses');
 
 // Public certificate verification
 Route::middleware([VerificationHeaders::class, 'throttle:certificate-verify'])->group(function () {
@@ -143,5 +147,13 @@ Route::middleware(['auth', 'verified'])->group(function () {
 Route::get('/learn', function () {
     return redirect()->route('courses.index');
 })->name('learn.index');
+Route::get('/terms', fn () => Inertia::render('Legal/Terms'));
+Route::get('/privacy', fn () => Inertia::render('Legal/Privacy'));
 
+Route::get('/courses/{course}/learn', function (Course $course) {
+    // Check here that the user is enrolled, otherwise abort(403)
+    return Inertia::render('Courses/Watch', [
+        'course' => $course->load('lessons'),
+    ]);
+})->middleware('auth');
 require __DIR__ . '/auth.php';

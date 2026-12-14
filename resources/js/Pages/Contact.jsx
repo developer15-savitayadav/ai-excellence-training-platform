@@ -15,6 +15,26 @@ function EyeBrow({ children, color = "violet" }) {
         </div>
     );
 }
+function Required() {
+    return (
+        <span aria-hidden="true" className="ml-0.5 text-danger">
+            *
+        </span>
+    );
+}
+const PHONE = "+918552902424";
+const EMAIL = "Contact@aiexecellenceacademy.com"; // check the spelling matches your real domain
+
+const FILTERS = {
+    name: (v) => v.replace(/[^\p{L}\p{M}\s.'-]/gu, "").slice(0, 50),
+    phone: (v) => {
+        let digits = v.replace(/\D/g, "");
+        if (digits.length > 10) digits = digits.replace(/^(91|0)/, "");
+        return digits.slice(0, 10);
+    },
+    email: (v) => v.replace(/\s/g, "").slice(0, 100),
+    message: (v) => v.slice(0, 500),
+};
 const AUDIENCE_OPTIONS = [
     "Student",
     "Professional",
@@ -73,8 +93,8 @@ const CONTACT_INFO = [
     },
     {
         label: "Call Us",
-        value: "[Phone]",
-        href: "tel:[Phone]",
+        value: `${PHONE}`,
+        href: `tel:${PHONE}`,
         icon: (
             <svg
                 className="w-5 h-5"
@@ -93,8 +113,8 @@ const CONTACT_INFO = [
     },
     {
         label: "WhatsApp",
-        value: "[Number]",
-        href: "https://wa.me/[Number]",
+        value: `${PHONE}`,
+        href: `https://wa.me/${PHONE.replace("+", "")}`,
         icon: (
             <svg
                 className="w-5 h-5"
@@ -113,8 +133,8 @@ const CONTACT_INFO = [
     },
     {
         label: "Email",
-        value: "admission@aiexecellenceacademy.com",
-        href: "mailto:[Email]",
+        value: `${EMAIL}`,
+        href: `mailto:${EMAIL}`,
         icon: (
             <svg
                 className="w-5 h-5"
@@ -134,7 +154,16 @@ const CONTACT_INFO = [
 ];
 
 export default function Contact() {
-    const { data, setData, post, processing, errors, reset } = useForm({
+    const {
+        data,
+        setData,
+        post,
+        processing,
+        errors,
+        reset,
+        setError,
+        clearErrors,
+    } = useForm({
         name: "",
         phone: "",
         email: "",
@@ -143,19 +172,34 @@ export default function Contact() {
         batchTiming: "",
         message: "",
     });
-    const [submitted, setSubmitted] = useState(() => false);
+    const [submitted, setSubmitted] = useState(false);
 
     const handleChange = (field) => (e) => {
-        setData(field, e.target.value);
+        const value = e.target.value;
+        setData(field, FILTERS[field] ? FILTERS[field](value) : value);
+        clearErrors(field);
     };
 
     const handleSubmit = (e) => {
         e.preventDefault();
+        clearErrors();
+
+        const errs = {};
+        if (data.name.trim().length < 2) errs.name = "Enter your name.";
+        if (!/^[6-9]\d{9}$/.test(data.phone))
+            errs.phone = "Enter a valid 10-digit mobile number.";
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(data.email))
+            errs.email = "Enter a valid email address.";
+        if (!data.audience) errs.audience = "Please select one.";
+
+        if (Object.keys(errs).length) {
+            setError(errs);
+            return;
+        }
+
         post("/contact", {
             preserveScroll: true,
-            onSuccess: () => {
-                setSubmitted(true);
-            },
+            onSuccess: () => setSubmitted(true),
         });
     };
 
@@ -194,15 +238,15 @@ export default function Contact() {
                     </p>
 
                     <div className="contact-hero-actions mt-6 flex flex-col sm:flex-row flex-wrap gap-3">
-                        <Link
+                        {/* <Link
                             href="/contact"
                             className="w-full sm:w-auto text-center rounded-full bg-[linear-gradient(60deg,#982cdc,#eec369)] px-7 py-3.5 text-sm font-semibold text-white hover:opacity-90 hover:-translate-y-0.5 transition-all duration-300"
                         >
                             Send a Message
-                        </Link>
+                        </Link> */}
                         <a
-                            href="tel:+91"
-                            className="w-full sm:w-auto text-center rounded-full bg-surface px-7 py-3.5 text-sm font-semibold text-white hover:bg-surface/80 hover:-translate-y-0.5 transition-all duration-300"
+                            href={`tel:${PHONE}`}
+                            className="w-full sm:w-auto text-center rounded-full bg-[linear-gradient(60deg,#982cdc,#eec369)] px-7 py-3.5 text-sm font-semibold text-white hover:opacity-90 hover:-translate-y-0.5 transition-all duration-300"
                         >
                             Call Us Now
                         </a>
@@ -277,7 +321,7 @@ export default function Contact() {
                                                         htmlFor="name"
                                                         className="block text-sm font-semibold text-body mb-1.5"
                                                     >
-                                                        Name
+                                                        Name <Required />
                                                     </label>
                                                     <input
                                                         id="name"
@@ -300,7 +344,7 @@ export default function Contact() {
                                                         htmlFor="phone"
                                                         className="block text-sm font-semibold text-body mb-1.5"
                                                     >
-                                                        Phone
+                                                        Phone <Required />
                                                     </label>
                                                     <input
                                                         id="phone"
@@ -326,7 +370,7 @@ export default function Contact() {
                                                     htmlFor="email"
                                                     className="block text-sm font-semibold text-body mb-1.5"
                                                 >
-                                                    Email
+                                                    Email <Required />
                                                 </label>
                                                 <input
                                                     id="email"
@@ -352,7 +396,7 @@ export default function Contact() {
                                                         htmlFor="audience"
                                                         className="block text-sm font-semibold text-body mb-1.5"
                                                     >
-                                                        I am a
+                                                        I am a <Required />
                                                     </label>
                                                     <select
                                                         id="audience"
@@ -387,7 +431,8 @@ export default function Contact() {
                                                         htmlFor="program"
                                                         className="block text-sm font-semibold text-body mb-1.5"
                                                     >
-                                                        Program of Interest
+                                                        Program of Interest{" "}
+
                                                     </label>
                                                     <select
                                                         id="program"
@@ -423,7 +468,8 @@ export default function Contact() {
                                                     htmlFor="batchTiming"
                                                     className="block text-sm font-semibold text-body mb-1.5"
                                                 >
-                                                    Preferred Batch Timing
+                                                    Preferred Batch Timing{" "}
+
                                                 </label>
                                                 <select
                                                     id="batchTiming"
@@ -475,7 +521,7 @@ export default function Contact() {
                                             <button
                                                 type="submit"
                                                 disabled={processing}
-                                                className="w-full rounded-full bg-[linear-gradient(60deg,#982cdc,#eec369)] py-3.5 text-sm font-semibold text-white shadow-[0_4px_16px_rgba(152,44,220,.25)] transition-all hover:shadow-[0_8px_24px_rgba(152,44,220,.35)] hover:-translate-y-0.5 disabled:opacity-60 disabled:hover:translate-y-0"
+                                                className="w-full cursor-pointer rounded-full bg-[linear-gradient(60deg,#982cdc,#eec369)] py-3.5 text-sm font-semibold text-white shadow-[0_4px_16px_rgba(152,44,220,.25)] transition-all hover:shadow-[0_8px_24px_rgba(152,44,220,.35)] hover:-translate-y-0.5 disabled:opacity-60 disabled:hover:translate-y-0"
                                             >
                                                 {processing
                                                     ? "Submitting..."
