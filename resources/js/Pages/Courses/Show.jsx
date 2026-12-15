@@ -4130,7 +4130,7 @@ export default function CoursesShow({ slug, dbCourse = null }) {
                     <div className="relative z-10 mx-auto max-w-[1240px] px-6 pt-10 sm:pt-[48px] grid lg:grid-cols-[1.1fr_0.9fr] gap-10 items-center">
                         <div className="hero-left">
                             <RevealDiv>
-                                <div className="hero-eyebrow inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-violet/[0.07] border border-violet/15 mb-6">
+                                <div className="hero-eyebrow inline-flex items-center gap-2 px-4 py-1.5 rounded-full  border border-violet/15 mb-6">
                                     <span className="relative flex h-2 w-2">
                                         <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-violet opacity-75" />
                                         <span className="relative inline-flex h-2 w-2 rounded-full bg-violet" />

@@ -332,7 +332,7 @@ export default function About() {
                     <div className="absolute -bottom-20 left-[35%] w-[350px] h-[200px] rounded-full bg-violet/[0.04] blur-[100px]" />
                 </div>
 
-                <div className="relative z-10 mx-auto max-w-[1240px] px-6  py-16 max-lg:pt-[56px] text-center">
+                <div className="relative z-10 mx-auto max-w-[1240px] px-6  py-20 max-lg:pt-[56px] text-center">
                     <EyeBrow>AI Execellence Academy</EyeBrow>
                     <h1 className="font-display mt-6 text-[clamp(2.1rem,3.8vw,3.2rem)] font-bold tracking-[-0.035em] leading-[1.08] text-white max-w-4xl mx-auto">
                         <span className="bg-[linear-gradient(90deg,#eec369,#982cdc)] bg-clip-text text-transparent">

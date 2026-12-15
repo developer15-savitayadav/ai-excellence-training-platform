@@ -4,6 +4,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import PublicLayout from "../Layouts/PublicLayout";
 import Placementsnapshot from "../Components/Placementsnapshot";
+import AiToolsSection from "../Components/AiToolsSection";
 import Animate from "../Components/Animate";
 import {
     ArrowRight,
@@ -229,13 +230,13 @@ const learners = [
     },
 ];
 const trustedBrands = [
-    { name: "Microsoft", src: "/assets/images/microsoft.jpg" },
-    { name: "Amazon", src: "/assets/images/amazon.png" },
+    { name: "Microsoft", src: "/assets/images/microsoft.png" },
     { name: "Google", src: "/assets/images/google.png" },
     { name: "Nvidia", src: "/assets/images/nvidia.png" },
     { name: "IBM", src: "/assets/images/ibm.png" },
-    { name: "Meta", src: "/assets/images/meta.jpg" },
-    { name: "TCS", src: "/assets/images/tcs.webp" },
+    { name: "Amazon", src: "/assets/images/amazon.png" },
+    { name: "Meta", src: "/assets/images/meta.png" },
+    { name: "TCS", src: "/assets/images/tcs.png" },
 ];
 
 function SectionLabel({ children, light = false }) {
@@ -842,8 +843,8 @@ export default function Home() {
     }
 
     return (
-        <PublicLayout>
-            <div className="home-fonts min-h-screen overflow-hidden bg-[#f5f5f2] text-[#080909]">
+        <PublicLayout overlayNav>
+            <div className="home-fonts min-h-screen overflow-hidden bg-[#f5f5f2] text-[#080909]" >
                 {/* HERO */}
                 <section className="relative flex min-h-[610px] items-center justify-center overflow-hidden px-5 pb-16 pt-16 bg-[#f5f5f2]">
                     <div class="hero-glow" aria-hidden="true"></div>
@@ -851,7 +852,7 @@ export default function Home() {
                     <div className="absolute left-1/2 top-0 h-[420px] w-[650px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(152,44,220,.15),transparent_68%)] blur-3xl" />
                     <div className="absolute right-0 bottom-0 h-[300px] w-[400px] rounded-full bg-[radial-gradient(circle,rgba(238,195,105,.12),transparent_68%)] blur-3xl" />
 
-                    <div className="relative z-10 mx-auto w-full max-w-[1200px] text-center mt-28">
+                    <div className="relative z-10 mx-auto w-full max-w-[1200px] text-center mt-28 ">
                         <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-black/10 bg-white/60 px-4 py-1.5 text-[12px] font-semibold uppercase tracking-[0.15em] text-black/70 backdrop-blur-sm">
                             <span className="w-1.5 h-1.5 rounded-full bg-[#982cdc] animate-pulse " />
                             AI EXECELLENCE ACADEMY
@@ -991,30 +992,41 @@ export default function Home() {
                 </section>
 
                 {/* PARTNER STRIP */}
-                <div className="relative overflow-hidden marquee ">
-                    <div className="flex w-max items-center gap-14 whitespace-nowrap animate-marquee-left">
-                        {[
-                            ...trustedBrands,
-                            ...trustedBrands,
-                            ...trustedBrands,
-                        ].map((brand, index) => (
-                            <div
-                                key={`${brand.name}-${index}`}
-                                className="flex h-28 w-28 shrink-0 items-center justify-center"
-                            >
-                                <img
-                                    src={brand.src}
-                                    alt={brand.name}
-                                    loading="lazy"
-                                    className="h-28 w-28 max-w-full object-contain opacity-50 grayscale transition-all duration-300 hover:opacity-100 hover:grayscale-0 sm:h-28"
-                                />
-                            </div>
-                        ))}
+                <div className="relative overflow-hidden py-8 marquee">
+                    <div className="mb-6 flex justify-center">
+                        <div className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white/60 px-4 py-1.5 text-[12px] font-semibold uppercase tracking-[0.15em] text-black/70 backdrop-blur-sm">
+                            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#982cdc]" />
+                            Trusted by leading companies
+                        </div>
+                    </div>
+
+                    <div className="group/marquee overflow-hidden">
+                        <div className="flex w-max animate-[marquee_30s_linear_infinite] items-center group-hover/marquee:[animation-play-state:paused] motion-reduce:animate-none">
+                            {[0, 1].map((set) => (
+                                <div
+                                    key={set}
+                                    className="flex shrink-0 items-center gap-10 pr-10 sm:gap-14 sm:pr-14"
+                                >
+                                    {trustedBrands.map((brand) => (
+                                        <img
+                                            key={`${set}-${brand.name}`}
+                                            src={brand.src}
+                                            alt={brand.name}
+                                            loading="lazy"
+                                            className="h-16 shrink-0 object-contain opacity-50 grayscale transition-all duration-300 hover:opacity-100 hover:grayscale-0 sm:h-11"
+                                        />
+                                    ))}
+                                </div>
+                            ))}
+                        </div>
                     </div>
                 </div>
 
                 {/* LEARN SKILL THAT MATTERS */}
                 <LearnSkillSection />
+
+                {/*AI TOOLS */}
+<AiToolsSection />
 
                 {/* NUMBERS */}
                 <section className="relative overflow-hidden bg-[#070d0d] px-5 py-14 sm:py-16 lg:py-20 text-white ">

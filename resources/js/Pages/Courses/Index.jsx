@@ -476,7 +476,7 @@ export default function CoursesIndex() {
                         <div className="absolute -bottom-20 left-[40%] w-[350px] h-[200px] rounded-full bg-violet/[0.04] blur-[100px]" />
                     </div>
 
-                    <div className="relative z-10 mx-auto max-w-[1240px] px-6 pt-[148px] pb-12 max-lg:pt-[124px] max-lg:pb-10 text-center">
+                    <div className="relative z-10 mx-auto w-full max-w-[1200px] text-center mt-20">
                         <RevealDiv>
                             <EyeBrow>AI Execellence Academy</EyeBrow>
                         </RevealDiv>
@@ -712,7 +712,7 @@ export default function CoursesIndex() {
                                 sm:px-4
                                 overflow-hidden
                                 group
-                                curser-pointer 
+                                curser-pointer
                                 transition-all
                                 duration-300
                                 hover:-translate-y-0.5

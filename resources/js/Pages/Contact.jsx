@@ -216,7 +216,7 @@ export default function Contact() {
                     <div className="absolute -bottom-20 left-[35%] w-[350px] h-[200px] rounded-full bg-violet/[0.04] blur-[100px]" />
                 </div>
 
-                <div className="contact-hero-inner relative z-10 mx-auto max-w-[1240px] px-6 pt-10 pb-12 sm:pt-[48px] sm:pb-14">
+                <div className="contact-hero-inner relative z-10 mx-auto max-w-[1240px] px-6 pt-10 pb-12 sm:pt-[80px] sm:pb-14">
                     <div className="contact-hero-eyebrow inline-flex items-center">
                         <EyeBrow>Get in Touch</EyeBrow>
                     </div>
