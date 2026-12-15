@@ -608,7 +608,7 @@ export default function CoursesIndex() {
 
                             return (
                                 <RevealDiv>
-                                    <div className="relative h-[325px] sm:h-[360px] lg:h-[325px] overflow-hidden rounded-[18px] group ">
+                                    <div className="relative h-[325px] sm:h-[360px] lg:h-[325px] curser-pointer overflow-hidden rounded-[18px] group ">
                                         <img
                                             src={student?.img}
                                             alt="Students"
@@ -656,7 +656,7 @@ export default function CoursesIndex() {
 
                                 overflow-hidden
                                 group
-                                cursor-pointer
+                                curser-pointer
                                 transition-all
                                 duration-300
                                 hover:-translate-y-0.5
@@ -712,7 +712,7 @@ export default function CoursesIndex() {
                                 sm:px-4
                                 overflow-hidden
                                 group
-                                cursor-pointer
+                                curser-pointer 
                                 transition-all
                                 duration-300
                                 hover:-translate-y-0.5

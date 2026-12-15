@@ -284,7 +284,7 @@ function MetricCard({ value, label, dark = false, purple = false }) {
                 <span className="text-[30px] font-semibold tracking-[-0.05em]">
                     {value}
                 </span>
-                {value === "500K" && (
+                {value === "11K" && (
                     <span className="mb-2 text-[10px] opacity-70">Courses</span>
                 )}
             </div>
