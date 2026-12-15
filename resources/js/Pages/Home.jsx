@@ -1026,7 +1026,7 @@ export default function Home() {
                 <LearnSkillSection />
 
                 {/*AI TOOLS */}
-<AiToolsSection />
+{/* <AiToolsSection /> */}
 
                 {/* NUMBERS */}
                 <section className="relative overflow-hidden bg-[#070d0d] px-5 py-14 sm:py-16 lg:py-20 text-white ">
