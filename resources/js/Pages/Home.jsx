@@ -249,7 +249,7 @@ function SectionLabel({ children, light = false }) {
         >
             <span
                 className={`w-1.5 h-1.5 rounded-full animate-pulse ${
-                    light ? "bg-[#eec369]" : "bg-[#982cdc]"
+                    light ? "bg-[#982cdc]" : "bg-[#982cdc]"
                 }`}
             />
             {children}
@@ -851,7 +851,7 @@ export default function Home() {
                     <div className="absolute left-1/2 top-0 h-[420px] w-[650px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(152,44,220,.15),transparent_68%)] blur-3xl" />
                     <div className="absolute right-0 bottom-0 h-[300px] w-[400px] rounded-full bg-[radial-gradient(circle,rgba(238,195,105,.12),transparent_68%)] blur-3xl" />
 
-                    <div className="relative z-10 mx-auto w-full max-w-[1200px] text-center">
+                    <div className="relative z-10 mx-auto w-full max-w-[1200px] text-center mt-28">
                         <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-black/10 bg-white/60 px-4 py-1.5 text-[12px] font-semibold uppercase tracking-[0.15em] text-black/70 backdrop-blur-sm">
                             <span className="w-1.5 h-1.5 rounded-full bg-[#982cdc] animate-pulse " />
                             AI EXECELLENCE ACADEMY
@@ -892,7 +892,7 @@ export default function Home() {
                             className="mx-auto mt-16 grid max-w-[1350px] grid-cols-2 items-start gap-4 md:grid-cols-5 md:gap-5"
                         >
                             {/* CARD 1 — deep blue, tallest, starts highest */}
-                            <div className="hero-stat-card group relative flex h-[200px] flex-col justify-end rounded-[22px] bg-[linear-gradient(60deg,#183d8a,#617db6,#9bb0da)] p-5 text-left shadow-[0_14px_35px_-12px_rgba(24,61,138,.45)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_22px_45px_-12px_rgba(24,61,138,.55)] md:col-span-1 md:mt-0">
+                            <div className="hero-stat-card group relative flex h-[240px] flex-col justify-end rounded-[22px] bg-[linear-gradient(60deg,#183d8a,#617db6,#9bb0da)] p-5 text-left shadow-[0_14px_35px_-12px_rgba(24,61,138,.45)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_22px_45px_-12px_rgba(24,61,138,.55)] md:col-span-1 md:mt-0">
                                 {/* Pill badge — outside overflow-hidden so it's never clipped */}
                                 <div className="absolute growth-pill rounded-full bg-white px-3 py-1.5 text-[13px] font-semibold text-[#183d8a] shadow-[0_6px_16px_rgba(0,0,0,.18)] z-20">
                                     Growth{" "}
@@ -910,33 +910,33 @@ export default function Home() {
                                     <div className="text-[40px] font-bold leading-none tracking-[-0.04em] text-white mb-6 bannercard1-heading">
                                         97M
                                     </div>
-                                    <p className="mt-2 text-[11px] font-medium leading-snug !text-white/75">
+                                    <p className="mt-2 text-[16px] font-medium leading-snug !text-white/75">
                                         New AI jobs globally by 2025
                                     </p>
-                                    <p className="mt-1.5 text-[9px] italic text-white/45">
+                                    <p className="mt-1.5 text-[14px] italic text-white/45">
                                         World Economic Forum
                                     </p>
                                 </div>
                             </div>
 
                             {/* CARD 2 — light sky, medium, offset down a bit */}
-                            <div className="hero-stat-card group relative flex h-[170px] flex-col justify-end overflow-hidden rounded-[22px] bg-[linear-gradient(60deg,#c2e9fb,#a1c4fd,#a1c4fd)] p-5 text-left shadow-[0_14px_35px_-12px_rgba(161,196,253,.6)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_22px_45px_-12px_rgba(161,196,253,.7)] md:col-span-1 md:mt-8">
+                            <div className="hero-stat-card group relative flex h-[210px] flex-col justify-end overflow-hidden rounded-[22px] bg-[linear-gradient(60deg,#c2e9fb,#a1c4fd,#a1c4fd)] p-5 text-left shadow-[0_14px_35px_-12px_rgba(161,196,253,.6)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_22px_45px_-12px_rgba(161,196,253,.7)] md:col-span-1 md:mt-8">
                                 <div>
                                     <div className="text-[26px] font-bold leading-tight tracking-[-0.03em] text-[#1149a3] mb-6 bannercard2-heading">
                                         ₹12–25 LPA
                                     </div>
-                                    <p className="mt-1.5 text-[11px] font-medium leading-snug text-[#12294a]/70">
+                                    <p className="mt-1.5 text-[16px] font-medium leading-snug text-[#12294a]/70">
                                         Starting salary for AI engineers in
                                         India
                                     </p>
-                                    <p className="mt-1 text-[9px] italic text-[#12294a]/45">
+                                    <p className="mt-1 text-[14px] italic text-[#12294a]/45">
                                         LinkedIn India, 2024
                                     </p>
                                 </div>
                             </div>
 
                             {/* CARD 3 — pastel peach-pink, shortest, sits lowest (dip point) */}
-                            <div className="hero-stat-card group relative flex h-[140px] flex-col justify-center overflow-hidden rounded-[22px] bg-[linear-gradient(53deg,#f9c2eb,#eed4a8,#eed4a8)] p-5 text-left shadow-[0_14px_35px_-12px_rgba(249,194,235,.65)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_22px_45px_-12px_rgba(249,194,235,.8)] md:col-span-1 md:mt-16">
+                            <div className="hero-stat-card group relative flex h-[180px] flex-col justify-center overflow-hidden rounded-[22px] bg-[linear-gradient(53deg,#f9c2eb,#eed4a8,#eed4a8)] p-5 text-left shadow-[0_14px_35px_-12px_rgba(249,194,235,.65)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_22px_45px_-12px_rgba(249,194,235,.8)] md:col-span-1 md:mt-16">
                                 <div className="absolute -bottom-6 -left-6 h-20 w-20 rounded-full bg-white/30 blur-lg" />
                                 <div
                                     className="relative text-center"
@@ -954,7 +954,7 @@ export default function Home() {
                             </div>
 
                             {/* CARD 4 — vivid magenta, tall again, climbing back up */}
-                            <div className="hero-stat-card group relative flex h-[170px] flex-col justify-end overflow-hidden rounded-[22px] bg-[linear-gradient(60deg,#fe0094,#9b4fbf,#5975b4)] p-5 text-left shadow-[0_14px_35px_-12px_rgba(158,44,178,.5)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_22px_45px_-12px_rgba(254,0,148,.45)] md:col-span-1 md:mt-8">
+                            <div className="hero-stat-card group relative flex h-[210px] flex-col justify-end overflow-hidden rounded-[22px] bg-[linear-gradient(60deg,#fe0094,#9b4fbf,#5975b4)] p-5 text-left shadow-[0_14px_35px_-12px_rgba(158,44,178,.5)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_22px_45px_-12px_rgba(254,0,148,.45)] md:col-span-1 md:mt-8">
                                 <div className="absolute -bottom-10 -right-10 h-32 w-32 rounded-full bg-[#fe0094]/40 blur-2xl transition-transform duration-500 group-hover:scale-125" />
 
                                 <div>
@@ -966,10 +966,10 @@ export default function Home() {
                                             ↑
                                         </span>
                                     </div>
-                                    <p className="mt-2 text-[11px] font-medium leading-snug text-white/80">
+                                    <p className="mt-2 text-[16px] font-medium leading-snug text-white/80">
                                         Growth in AI adoption across industries
                                     </p>
-                                    <p className="mt-1.5 text-[9px] italic text-white/50">
+                                    <p className="mt-1.5 text-[14px] italic text-white/50">
                                         Industry Report 2024
                                     </p>
                                 </div>
@@ -978,7 +978,7 @@ export default function Home() {
                             {/* CARD 5 — image card, medium-high, top of the wave again */}
                             <Link
                                 href="/register"
-                                className="hero-stat-card group relative col-span-2 flex h-[200px] flex-col justify-end overflow-hidden rounded-[22px] shadow-[0_14px_35px_-12px_rgba(15,22,22,.4)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_22px_45px_-12px_rgba(15,22,22,.5)] md:col-span-1 md:mt-1"
+                                className="hero-stat-card group relative col-span-2 flex h-[240px] flex-col justify-end overflow-hidden rounded-[22px] shadow-[0_14px_35px_-12px_rgba(15,22,22,.4)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_22px_45px_-12px_rgba(15,22,22,.5)] md:col-span-1 md:mt-1"
                             >
                                 <img
                                     src="/assets/images/hero-lastbg.png"
@@ -991,7 +991,7 @@ export default function Home() {
                 </section>
 
                 {/* PARTNER STRIP */}
-                <div className="relative overflow-hidden">
+                <div className="relative overflow-hidden marquee ">
                     <div className="flex w-max items-center gap-14 whitespace-nowrap animate-marquee-left">
                         {[
                             ...trustedBrands,
@@ -1470,7 +1470,7 @@ export default function Home() {
                             </div>
 
                             <div className="hidden max-w-[240px] sm:block">
-                                <p className="text-right text-[12px] leading-[1.6] text-white/45">
+                                <p className="text-right text-[16px] leading-[1.6] text-white/45">
                                     Whether you're starting your career or
                                     scaling your business, there's a learning
                                     path for you.
@@ -1511,12 +1511,12 @@ export default function Home() {
                                         {/* Bottom: content */}
                                         <div className="relative z-10 flex flex-1 flex-col px-6 pb-6 pt-8">
                                             <div className="mt-auto flex items-baseline justify-between gap-3">
-                                                <h3 className="text-[17px] font-semibold leading-snug tracking-[-0.02em] transition-colors duration-1000 ease-in-out group-hover:text-black">
+                                                <h3 className="text-[18px] font-semibold leading-snug tracking-[-0.02em] transition-colors duration-1000 ease-in-out group-hover:text-black">
                                                     {learner.title}{" "}
                                                     {learner.subtitle}
                                                 </h3>
 
-                                                <span className="shrink-0 font-mono text-xs text-white/25 transition-colors duration-1000 ease-in-out group-hover:text-black/30">
+                                                <span className="shrink-0 font-mono text-[16px] text-white/25 transition-colors duration-1000 ease-in-out group-hover:text-black/30">
                                                     {String(index + 1).padStart(
                                                         2,
                                                         "0",
@@ -1524,7 +1524,7 @@ export default function Home() {
                                                 </span>
                                             </div>
 
-                                            <p className="mt-2.5 text-[13px] leading-[1.65] text-white/45 transition-colors duration-1000 ease-in-out group-hover:text-black/55">
+                                            <p className="mt-2.5 text-[16px] leading-[1.65] text-white/45 transition-colors duration-1000 ease-in-out group-hover:text-black/55">
                                                 {learner.description}
                                             </p>
                                         </div>
