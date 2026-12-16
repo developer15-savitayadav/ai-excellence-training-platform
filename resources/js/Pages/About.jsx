@@ -432,7 +432,7 @@ export default function About() {
                         <h2 className="font-display text-[clamp(1.75rem,3vw,2.75rem)] font-semibold text-body">
                             The AI Execellence Academy Difference
                         </h2>
-                        <p className="text-muted text-lg mt-4 max-w-xl mx-auto">
+                        <p className=" text-[16px] font-semibold leading-[1.45] text-black/60 mt-4 max-w-xl mx-auto">
                             Side by side, the choice is clear.
                         </p>
                     </div>

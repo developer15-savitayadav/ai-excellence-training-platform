@@ -4460,7 +4460,7 @@ export default function CoursesShow({ slug, dbCourse = null }) {
                     <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.1fr] gap-8 sm:gap-10 lg:gap-16 items-center">
                         <RevealDiv>
                             <div className="problem-head">
-                                <p className="problem-eyebrow mb-2 inline-flex items-center gap-2   text-[12px] font-semibold uppercase tracking-[0.15em] text-black/70 backdrop-blur-sm">
+                                <p className="problem-eyebrow mb-4 inline-flex items-center gap-2   text-[12px] font-semibold uppercase tracking-[0.15em] text-black/70 backdrop-blur-sm">
                                     <span className="w-1.5 h-1.5 rounded-full bg-[#982cdc] animate-pulse" />
                                     THE PROBLEM
                                 </p>
@@ -4582,7 +4582,7 @@ export default function CoursesShow({ slug, dbCourse = null }) {
                         <div className="rounded-[22px] bg-white border border-black/[0.04] shadow-[0_12px_40px_rgba(152,44,220,0.06)] p-6 sm:p-10 lg:p-12">
                             <div className="grid grid-cols-1 lg:grid-cols-[280px_minmax(0,1fr)] gap-8 sm:gap-10 lg:gap-12 items-start">
                                 <div className="outcome-head flex flex-col items-start">
-                                    <p className="outcome-eyebrow mb-2 inline-flex items-center gap-2   text-[12px] font-semibold uppercase tracking-[0.15em] text-black/70 backdrop-blur-sm">
+                                    <p className="outcome-eyebrow mb-4 inline-flex items-center gap-2   text-[12px] font-semibold uppercase tracking-[0.15em] text-black/70 backdrop-blur-sm">
                                         <span className="w-1.5 h-1.5 rounded-full bg-[#982cdc] animate-pulse" />
                                         LEARNING OUTCOMES
                                     </p>
@@ -4732,7 +4732,7 @@ export default function CoursesShow({ slug, dbCourse = null }) {
                         <h2 className="font-display text-[clamp(2rem,4vw,2.7rem)] font-bold tracking-[-0.04em] text-black">
                             Master These Tools
                         </h2>
-                        <p className="mt-3 text-[15px] text-black/45 max-w-xl mx-auto">
+                        <p className="mt-3 text-[16px] text-black/60 font-semibold leading-[1.45] max-w-xl mx-auto">
                             {detail.toolsNote}
                         </p>
                     </div>
@@ -4928,7 +4928,7 @@ export default function CoursesShow({ slug, dbCourse = null }) {
                             <h2 className="final-title font-display text-[clamp(2rem,4vw,2.8rem)] font-bold tracking-[-0.04em] text-black">
                                 The Final Project
                             </h2>
-                            <p className="final-intro mt-4 text-[17px] leading-[1.5] text-black/60">
+                            <p className="final-intro mt-4 text-[16px] leading-[1.45] text-black/60">
                                 {detail.finalProject.intro}
                             </p>
                         </div>
@@ -5096,7 +5096,7 @@ export default function CoursesShow({ slug, dbCourse = null }) {
                                 {detail.pricingHeadline || "Pricing"}
                             </h2>
                             {!detail.pricingHeadline && (
-                                <p className="mt-3 text-[15px] text-black/45 max-w-xl mx-auto">
+                                <p className="mt-3 text-[16px] text-black/45 max-w-xl mx-auto">
                                     {typeof course.emi === "string"
                                         ? course.emi
                                         : course.emi

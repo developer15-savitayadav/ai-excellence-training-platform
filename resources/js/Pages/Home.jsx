@@ -171,7 +171,7 @@ const whyChoose = [
         title: "Curriculum built for 2026, not 2016.",
         description:
             "Generative AI, LLM APIs, RAG systems, AI agents, prompt engineering and AI-powered marketing are in the syllabus — not a footnote. We teach what employers are hiring for right now.",
-        image: "/assets/images/skillsliderimages3.avif",
+        image: "/assets/images/curriculum.webp",
     },
     {
         number: "03",
@@ -185,7 +185,7 @@ const whyChoose = [
         title: "Structured Placement Assistance",
         description:
             "A dedicated placement coordinator, 1-on-1 resume building, mock interviews, a growing network of hiring partners, and quarterly on-campus placement drives. We publish our real numbers, batch by batch.",
-        image: "/assets/images/whychoose3.avif",
+        image: "/assets/images/placement.webp",
     },
     {
         number: "05",
@@ -1077,7 +1077,7 @@ export default function Home() {
                             <div
                                 className="
                     relative
-                    min-h-[250px]
+                    min-h-[280px]
                     overflow-hidden
                     rounded-[14px]
                     px-6
@@ -1112,7 +1112,7 @@ export default function Home() {
                             <div
                                 className="
                     relative
-                    min-h-[250px]
+                    min-h-[280px]
                     overflow-hidden
                     rounded-[14px]
                     bg-[#f5f5f2]
@@ -1136,7 +1136,7 @@ export default function Home() {
                             <div
                                 className="
                     relative
-                    min-h-[250px]
+                    min-h-[280px]
                     overflow-hidden
                     rounded-[14px]
                     bg-[#0f1616]
@@ -1173,12 +1173,12 @@ export default function Home() {
                                 <span className="w-1.5 h-1.5 rounded-full bg-[#982cdc] animate-pulse" />
                                 OUR COURSES
                             </div>
-                            <h2 className="text-[clamp(28px,4vw,38px)] font-bold leading-[1.08] tracking-[-0.04em] text-black">
+                            <h2 className="text-[clamp(28px,4vw,38px)] font-bold leading-[1.08] tracking-[-0.04em] text-black mb-14">
                                 Our Programs at a Glance
                             </h2>
 
                             <div className="mt-6 flex justify-center px-4">
-                                <div className="inline-flex max-w-full items-center gap-1 overflow-x-auto rounded-full border border-black/5 bg-[#ebe6dc] p-1.5">
+                                <div className="inline-flex max-w-full items-center gap-1 overflow-x-auto rounded-full border border-black/5   p-1.5">
                                     {courseTabs.map((tab) => {
                                         const active = offerTab === tab.id;
                                         return (
@@ -1189,10 +1189,10 @@ export default function Home() {
                                                     setOfferTab(tab.id)
                                                 }
                                                 aria-pressed={active}
-                                                className={`shrink-0 whitespace-nowrap rounded-full px-5 py-3 text-sm transition-all duration-300 ${
+                                                className={`shrink-0 whitespace-nowrap rounded-full px-5 py-3 text-[16px] transition-all duration-300 ${
                                                     active
                                                         ? "bg-[#111] font-bold text-white shadow-[0_8px_18px_-8px_rgba(0,0,0,.5)]"
-                                                        : "font-medium text-black/60 hover:bg-black/5 hover:text-black"
+                                                        : "font-[16px] text-black/60 hover:bg-black/5 hover:text-black"
                                                 }`}
                                             >
                                                 {tab.label} ({tab.duration})
@@ -1441,7 +1441,7 @@ export default function Home() {
                                 </span>
                             </h2>
 
-                            <p className="mx-auto mt-3 max-w-[500px] text-[14px] leading-[1.45] text-black/80 sm:text-base">
+                            <p className="mx-auto mt-3 max-w-[500px] text-[16px] font-semibold leading-[1.45] text-black/60">
                                 Learn directly from industry practitioners
                                 who've built and shipped real AI products.
                             </p>
@@ -1557,15 +1557,14 @@ export default function Home() {
                                 TESTIMONIAL
                             </div>
 
-                            <h2 className="text-[clamp(28px,4vw,42px)] font-bold tracking-[-0.04em] text-black">
-                                Real People.
-                                <br />
-                                <span className=" ">Real Results.</span>
+                            <h2 className="text-[clamp(28px,4vw,42px)] font-bold leading-[1.3] tracking-[-0.04em] text-black">
+                                <span className="block">Real People, Real</span>
+                                <span className="block">Results feedback.</span>
                             </h2>
 
-                            <p className="mx-auto mt-3 max-w-[500px] text-[14px] leading-[1.45] text-black/80 sm:text-base">
+                            <p className="mx-auto mt-3 max-w-[500px] text-[16px] font-semibold leading-[1.45] text-black/60 ">
                                 See what our users are truly accomplishing with
-                                honest, and project-based reviews
+                                honest, project-based reviews
                             </p>
                         </div>
 
@@ -1622,7 +1621,7 @@ export default function Home() {
                             ))}
                         </div>
 
-                        <div className="mt-8 flex justify-center lg:mt-10">
+                        {/* <div className="mt-8 flex justify-center lg:mt-10">
                             <Link href="/career" className=" btn-main">
                                 View More
                                 <svg
@@ -1639,7 +1638,7 @@ export default function Home() {
                                     />
                                 </svg>
                             </Link>
-                        </div>
+                        </div> */}
                     </div>
                 </section>
 
@@ -1662,7 +1661,7 @@ export default function Home() {
                             </span>
                         </h2>
 
-                        <p className="mx-auto mt-5 max-w-[520px] text-[clamp(17px,1.2vw,20px)] leading-[1.7] text-black/50">
+                        <p className="mx-auto mt-5 max-w-[520px] text-[16px] font-semibold leading-[1.45] text-black/60">
                             Tell us where you are today and where you want to
                             go. Our counselors will help you choose the right
                             learning path.

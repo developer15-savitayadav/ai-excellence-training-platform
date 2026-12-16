@@ -42,27 +42,20 @@ const TOOL_LOGOS = {
     "Claude Code": "/assets/images/AITools/claudeCode.png",
     Replit: "/assets/images/AITools/replit.png",
     Lovable: "/assets/images/AITools/lovable.png",
-    // Existing
-    PyTorch: "/assets/images/tools/pytorch.png",
-    "Hugging Face Hub": "/assets/images/tools/huggingface.png",
-    LangChain: "/assets/images/tools/langchain.png",
-    LlamaIndex: "/assets/images/tools/llamaindex.png",
-    "Weights & Biases": "/assets/images/tools/wandb.png",
-    Ollama: "/assets/images/tools/ollama.png",
-    vLLM: "/assets/images/tools/vllm.png",
-    Pinecone: "/assets/images/tools/pinecone.png",
-    Weaviate: "/assets/images/tools/weaviate.png",
-    Modal: "/assets/images/tools/modal.png",
-    Replicate: "/assets/images/tools/replicate.png",
-    Unsloth: "/assets/images/tools/unsloth.png",
-    axolotl: "/assets/images/tools/axolotl.png",
-    "Label Studio": "/assets/images/tools/labelstudio.png",
-    DVC: "/assets/images/tools/dvc.png",
-    BentoML: "/assets/images/tools/bentoml.png",
-    LiteLLM: "/assets/images/tools/litellm.png",
-    FAISS: "/assets/images/tools/faiss.png",
-    OpenCV: "/assets/images/tools/opencv.png",
-    Gradio: "/assets/images/tools/gradio.png",
+    PyTorch: "/assets/images/AITools/pytorch.png",
+    "Hugging Face Hub": "/assets/images/AITools/huggingface.png",
+    LangChain: "/assets/images/AITools/langchain.png",
+    LlamaIndex: "/assets/images/AITools/llamaindex-logo.png",
+    Ollama: "/assets/images/AITools/ollama-nav.png",
+    vLLM: "/assets/images/AITools/vllm-logo.png",
+    Pinecone: "/assets/images/AITools/pinecone.png",
+    Weaviate: "/assets/images/AITools/weaviat.png",
+    Modal: "/assets/images/AITools/modal.png",
+    Replicate: "/assets/images/AITools/replicate.png",
+    Unsloth: "/assets/images/AITools/unsloth.png",
+    "Label Studio": "/assets/images/AITools/label-studio.png",
+    DVC: "/assets/images/AITools/DVC.png",
+    OpenCV: "/assets/images/AITools/OpenCV-logo.png",
 };
 const COLLAPSED_COUNT = 9;
 
@@ -412,7 +405,7 @@ function ToolLogo({ tool }) {
             alt={tool.name}
             loading="lazy"
             onError={() => setFailed(true)}
-            className="h-12 w-12 object-contain sm:h-14 sm:w-14"
+            className=" w-12 object-contain mb-4 sm:w-8"
         />
     );
 }
@@ -438,12 +431,13 @@ export default function AiToolsSection() {
                 {/* Heading row */}
                 <div className="flex flex-col gap-5 border-b border-black/10 pb-8 sm:flex-row sm:items-center sm:justify-between">
                     <div>
-                        <h2 className="text-[clamp(28px,4vw,42px)] font-semibold leading-[1.15] tracking-[-0.03em] ">
+                        <h2 className="text-[clamp(28px,4vw,42px)] font-semibold leading-[1.15] tracking-[-0.03em]">
                             AI Tools
                         </h2>
-                        <p className="mt-3 max-w-[500px] text-[14px] leading-[1.45] text-black/80 sm:text-base">
-                            We offer flexible, custom-fit plans designed to meet
-                            the unique needs and budget of your teams.
+                        <p className="mt-3 max-w-[500px] text-[16px] font-semibold leading-[1.45] text-black/60">
+                            The industry-standard AI tools you will learn and
+                            use hands-on, from training and deployment to
+                            building AI agents.
                         </p>
                     </div>
 
@@ -458,7 +452,7 @@ export default function AiToolsSection() {
 
                 {/* Tabs */}
                 <div className="mt-8 max-w-full overflow-x-auto sm:mt-10">
-                    <div className="inline-flex items-center rounded-full bg-[#ebe6dc] p-[6px]">
+                    <div className="inline-flex items-center rounded-full border border-black/5 p-[6px]">
                         {TABS.map((name) => {
                             const active = tab === name;
                             return (
@@ -467,7 +461,7 @@ export default function AiToolsSection() {
                                     type="button"
                                     onClick={() => selectTab(name)}
                                     aria-pressed={active}
-                                    className={`shrink-0 cursor-pointer whitespace-nowrap rounded-full px-5 py-2.5 text-[13px] font-medium transition-colors duration-300 hover:bg-black hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#982cdc]/50 sm:px-7 sm:py-3 sm:text-[15px] ${
+                                    className={`shrink-0 cursor-pointer whitespace-nowrap rounded-full px-5 py-2.5 text-[13px] font-medium transition-colors duration-300 hover:bg-black/5 hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#982cdc]/50 sm:px-7 sm:py-3 sm:text-[15px] ${
                                         active
                                             ? "bg-black text-white"
                                             : "bg-transparent text-black"
@@ -488,7 +482,7 @@ export default function AiToolsSection() {
                             href={tool.url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="group flex min-h-[190px] flex-col items-center border-b border-r border-black/10 px-4 pb-5 pt-6 text-center transition-colors duration-300 hover:bg-white"
+                            className="group flex min-h-[190px] flex-col items-center border-b border-r border-black/10 px-4 pb-5 pt-6 text-center transition-colors duration-300 hover:bg-white "
                         >
                             <ToolLogo tool={tool} />
                             <h3 className="text-[18px] font-semibold leading-snug tracking-[-0.02em] transition-colors duration-1000 ease-in-out group-hover:text-black">

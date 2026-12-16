@@ -4,7 +4,7 @@ import PublicLayout from "../../Layouts/PublicLayout";
 function EyeBrow({ children, color = "violet" }) {
     return (
         <div className="relative z-10 mx-auto w-full max-w-[950px] text-center">
-            <div className="inline-flex items-center gap-2  text-[12px] font-semibold tracking-[0.15em] text-black/70 backdrop-blur-sm uppercase">
+            <div className="inline-flex items-center mb-4 gap-2  text-[12px] font-semibold tracking-[0.15em] text-black/70 backdrop-blur-sm uppercase">
                 <span
                     className={`w-1.5 h-1.5 rounded-full animate-pulse ${color === "lime" ? "bg-[#eec369]" : "bg-[#982cdc]"}`}
                 />
@@ -438,7 +438,7 @@ function CategorySection({ tier, index }) {
                         {tier.label}
                     </h3>
                 </div>
-                <p className="tier-subtitle text-[13px] text-black/45 ml-[22px]">
+                <p className="tier-subtitle text-[16px] font-semibold leading-[1.45] text-black/60 ml-[22px]">
                     {tier.subtitle}
                 </p>
             </div>
@@ -492,7 +492,7 @@ export default function CoursesIndex() {
                         </RevealDiv>
 
                         <RevealDiv delay={160}>
-                            <p className="text-muted text-lg mt-5 max-w-2xl mx-auto leading-relaxed">
+                            <p className="mx-auto mt-2 max-w-[550px] text-[16px] leading-[1.7] text-black/60">
                                 Whether you have four weeks or nine months,
                                 whether you are a complete beginner or a working
                                 professional, there is a path here. Not sure
@@ -866,7 +866,7 @@ export default function CoursesIndex() {
                             <h2 className="font-display text-[clamp(2rem,4vw,2.7rem)] font-bold tracking-[-0.04em] text-black">
                                 Popular Bundles
                             </h2>
-                            <p className="text-muted mt-3 max-w-lg mx-auto">
+                            <p className=" text-[16px] font-semibold leading-[1.45] text-black/60 mt-3 max-w-lg mx-auto">
                                 Save more when you combine complementary
                                 programs
                             </p>
@@ -927,7 +927,7 @@ export default function CoursesIndex() {
                                 <br className="hidden sm:block" /> is right for
                                 you?
                             </h2>
-                            <p className="mt-4 text-lg text-white/55 max-w-lg mx-auto">
+                            <p className="mt-4 text-[16px] text-white/55 max-w-lg mx-auto">
                                 Book a free career counselling session. We'll
                                 help you pick the right path based on your
                                 background and goals.

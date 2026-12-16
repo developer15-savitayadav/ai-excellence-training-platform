@@ -230,7 +230,7 @@ export default function Contact() {
                         </span>
                     </h1>
 
-                    <p className="contact-hero-text text-muted text-base sm:text-lg mt-5 max-w-xl leading-relaxed">
+                    <p className="contact-hero-text text-black/60 text-[16px]   mt-5 max-w-xl leading-relaxed">
                         Walk in, call, or message us. A counsellor will
                         understand your background and goals and recommend the
                         right program &mdash; honestly, even if that means a

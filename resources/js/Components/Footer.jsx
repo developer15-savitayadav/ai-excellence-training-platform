@@ -38,7 +38,7 @@ function Logo() {
             <img
                 src="/assets/images/logoExtra1.png"
                 alt="AI Execellence Academy"
-                className="h-14 w-36 object-contain sm:h-16 sm:w-40"
+                className="h-14 w-36 object-cover sm:h-16 sm:w-40"
             />
         </Link>
     );
@@ -87,7 +87,8 @@ export default function Footer() {
             onSuccess: () => newsletter.reset("email"),
         });
     };
-
+    const quickLinksCol1 = quickLinks.slice(0, 4); // About, Courses, Fee,Programmes
+    const quickLinksCol2 = quickLinks.slice(4); //  Career, Contact, Verify Certificate
     return (
         <footer className="border-t border-white/5 bg-[#070d0d] text-white">
             <div className="mx-auto max-w-[1200px] px-5 py-16">
@@ -155,22 +156,26 @@ export default function Footer() {
                     </div>
 
                     {/* Quick Links */}
-                    <div className="lg:col-span-2">
+                    <div className="lg:col-span-3">
                         <h3 className="mb-4 text-sm font-semibold text-white">
                             Quick Links
                         </h3>
-                        <ul className="space-y-2.5">
-                            {quickLinks.map((item) => (
-                                <li key={item.name}>
-                                    <Link
-                                        href={item.href}
-                                        className={linkClass}
-                                    >
-                                        {item.name}
-                                    </Link>
-                                </li>
+                        <div className="grid grid-cols-2 gap-x-6">
+                            {[quickLinksCol1, quickLinksCol2].map((col, i) => (
+                                <ul key={i} className="space-y-2.5">
+                                    {col.map((item) => (
+                                        <li key={item.name}>
+                                            <Link
+                                                href={item.href}
+                                                className={linkClass}
+                                            >
+                                                {item.name}
+                                            </Link>
+                                        </li>
+                                    ))}
+                                </ul>
                             ))}
-                        </ul>
+                        </div>
                     </div>
 
                     {/* Courses */}
@@ -194,7 +199,7 @@ export default function Footer() {
 
                     {/* Social Media */}
 
-                    <div className="col-span-2 lg:col-span-3 lg:text-right">
+                    <div className="col-span-2 lg:col-span-2 lg:text-right">
                         <h3 className="mb-4 text-sm font-semibold text-white/70">
                             Social Media
                         </h3>
