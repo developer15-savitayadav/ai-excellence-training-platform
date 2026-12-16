@@ -459,6 +459,10 @@ export default function CoursesIndex({ courses = [], filters = {} }) {
     const [activeTier, setActiveTier] = useState("all");
     const search = filters.search ?? "";
     const tiers = TIERS;
+        const filteredTiers =
+        activeTier === "all"
+            ? tiers
+            : tiers.filter((t) => t.key === activeTier);
 
     // Scroll to the results after a search
     useEffect(() => {
