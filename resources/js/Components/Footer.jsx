@@ -1,5 +1,4 @@
 import { Link, useForm } from "@inertiajs/react";
-import { Sparkles } from "lucide-react";
 
 function FacebookIcon() {
     return (
@@ -8,17 +7,7 @@ function FacebookIcon() {
         </svg>
     );
 }
-function Logo() {
-    return (
-        <Link href="/" className="flex shrink-0 items-center gap-2">
-            <img
-                src="/assets/images/logoExtra1.png"
-                alt="AI Execellence Academy"
-                className="h-14 w-36 object-contain sm:h-16 sm:w-40 md:h-14 md:w-36 lg:h-20 lg:w-30"
-            />
-        </Link>
-    );
-}
+
 function TwitterIcon() {
     return (
         <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
@@ -43,6 +32,18 @@ function YouTubeIcon() {
     );
 }
 
+function Logo() {
+    return (
+        <Link href="/" className="flex w-fit shrink-0 items-center">
+            <img
+                src="/assets/images/logoExtra1.png"
+                alt="AI Execellence Academy"
+                className="h-14 w-36 object-contain sm:h-16 sm:w-40"
+            />
+        </Link>
+    );
+}
+
 const socialLinks = [
     { name: "Facebook", href: "https://facebook.com", icon: FacebookIcon },
     { name: "Twitter", href: "https://twitter.com", icon: TwitterIcon },
@@ -50,10 +51,34 @@ const socialLinks = [
     { name: "YouTube", href: "https://youtube.com", icon: YouTubeIcon },
 ];
 
+const quickLinks = [
+    { name: "About", href: "/about" },
+    { name: "Courses", href: "/courses" },
+    { name: "Fee", href: "/fee" },
+    { name: "Programmes", href: "/programmes" },
+    { name: "Career", href: "/career" },
+    { name: "Contact", href: "/contact" },
+    { name: "Verify Certificate", href: "/verify" },
+];
+
+const courseLinks = [
+    {
+        name: "Python Programming Foundation",
+        slug: "python-programming-foundation",
+    },
+    {
+        name: "Generative AI & Prompt Engineering",
+        slug: "generative-ai-prompt-engineering",
+    },
+    { name: "AI for Business Owners (Weekend)", slug: "ai-for-business" },
+    { name: "Summer / Winter Training (AKTU)", slug: "summer-winter-training" },
+    { name: "Advanced Diploma in AI & ML", slug: "advanced-diploma-ai-ml" },
+];
+
+const linkClass = "text-sm text-white/55 transition-colors hover:text-white";
+
 export default function Footer() {
-    const newsletter = useForm({
-        email: "",
-    });
+    const newsletter = useForm({ email: "" });
 
     const submitNewsletter = (e) => {
         e.preventDefault();
@@ -64,128 +89,101 @@ export default function Footer() {
     };
 
     return (
-        <footer className="bg-[#070d0d] text-white border-t border-white/5">
+        <footer className="border-t border-white/5 bg-[#070d0d] text-white">
             <div className="mx-auto max-w-[1200px] px-5 py-16">
-                <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4 md:gap-10">
-                    {/* Newsletter Section */}
-                    <div className="col-span-2 md:col-span-1">
-                        <div className="flex items-center gap-2 mb-4">
-
-                            <span className="text-sm font-semibold text-white">
-                              <Logo />
-                            </span>
+                <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-12 lg:gap-8">
+                    {/* Newsletter */}
+                    <div className="col-span-2 lg:col-span-4">
+                        <div className="mb-4">
+                            <Logo />
                         </div>
 
-                        <h3 className="text-lg font-bold text-white mb-3">
+                        <h3 className="mb-3 text-lg font-bold text-white">
                             Sign up for our newsletter today.
                         </h3>
 
                         <form onSubmit={submitNewsletter} className="space-y-2">
-                            <div className="flex flex-col gap-2 rounded-[8px] border border-white/20 bg-white/5 lg:flex-row">
+                            <div className="flex flex-col gap-2 rounded-[8px] border border-white/20 bg-white/5 xl:flex-row">
                                 <input
                                     type="email"
                                     name="email"
                                     value={newsletter.data.email}
-                                    onChange={(e) => newsletter.setData("email", e.target.value)}
+                                    onChange={(e) =>
+                                        newsletter.setData(
+                                            "email",
+                                            e.target.value,
+                                        )
+                                    }
                                     placeholder="Your email"
                                     required
-                                    className="min-w-0 flex-1 px-4 py-2.5 text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-[#982cdc]/50 transition-colors"
+                                    className="min-w-0 flex-1 bg-transparent px-4 py-2.5 text-sm text-white outline-none placeholder:text-white/40"
                                     aria-label="Email address"
                                 />
-
                                 <button
                                     type="submit"
                                     disabled={newsletter.processing}
-                                    className="rounded-[8px] bg-[linear-gradient(60deg,#982cdc,#eec369)] px-6 py-2.5 text-sm font-semibold text-white hover:opacity-90 transition-opacity disabled:cursor-not-allowed disabled:opacity-60"
+                                    className="cursor-pointer rounded-[8px] bg-[linear-gradient(60deg,#982cdc,#eec369)] px-6 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
                                 >
-                                    {newsletter.processing ? "Subscribing..." : "Subscribe"}
+                                    {newsletter.processing
+                                        ? "Subscribing..."
+                                        : "Subscribe"}
                                 </button>
                             </div>
 
                             {newsletter.errors.email && (
-                                <p className="text-xs text-red-400" role="alert">
+                                <p
+                                    className="text-xs text-red-400"
+                                    role="alert"
+                                >
                                     {newsletter.errors.email}
                                 </p>
                             )}
                             {newsletter.recentlySuccessful && (
-                                <p className="text-xs text-emerald-400" role="status">
-                                    Thanks for subscribing! You&apos;ll receive our updates soon.
+                                <p
+                                    className="text-xs text-emerald-400"
+                                    role="status"
+                                >
+                                    Thanks for subscribing! You&apos;ll receive
+                                    our updates soon.
                                 </p>
                             )}
                         </form>
 
-                        <p className="text-xs text-white/40 mt-2">
-                            No spam, Just valued update.
+                        <p className="mt-2 text-xs text-white/40">
+                            No spam, just valued updates.
                         </p>
                     </div>
 
-                    {/* Main Pages */}
-                    <div>
-                        <h3 className="text-sm font-semibold text-white mb-4">
+                    {/* Quick Links */}
+                    <div className="lg:col-span-2">
+                        <h3 className="mb-4 text-sm font-semibold text-white">
                             Quick Links
                         </h3>
-
                         <ul className="space-y-2.5">
-                            {[
-                                "About",
-                                "Courses",
-                                "Fee",
-                                "Programmes",
-                                "Career",
-                                "Contact",
-                            ].map((item) => (
-                                <li key={item}>
+                            {quickLinks.map((item) => (
+                                <li key={item.name}>
                                     <Link
-                                        href={`/${item.toLowerCase().replace(/\s+/g, "-")}`}
-                                        className="text-sm text-white/55 hover:text-white transition-colors"
+                                        href={item.href}
+                                        className={linkClass}
                                     >
-                                        {item}
+                                        {item.name}
                                     </Link>
                                 </li>
                             ))}
-                            <li>
-                                <Link
-                                    href="/verify"
-                                    className="text-sm text-white/55 hover:text-white transition-colors"
-                                >
-                                    Verify Certificate
-                                </Link>
-                            </li>
                         </ul>
                     </div>
 
                     {/* Courses */}
-                    <div>
-                        <h3 className="text-sm font-semibold text-white mb-4">
+                    <div className="lg:col-span-3">
+                        <h3 className="mb-4 text-sm font-semibold text-white">
                             Courses
                         </h3>
                         <ul className="space-y-2.5">
-                            {[
-                                {
-                                    name: "Python Programming Foundation",
-                                    slug: "python-programming-foundation",
-                                },
-                                {
-                                    name: "Generative AI & Prompt Engineering",
-                                    slug: "generative-ai-prompt-engineering",
-                                },
-                                {
-                                    name: "AI for Business Owners (Weekend)",
-                                    slug: "ai-for-business",
-                                },
-                                {
-                                    name: "Summer / Winter Training (AKTU)",
-                                    slug: "summer-winter-training",
-                                },
-                                {
-                                    name: "Advanced Diploma in AI & ML",
-                                    slug: "advanced-diploma-ai-ml",
-                                },
-                            ].map((course) => (
+                            {courseLinks.map((course) => (
                                 <li key={course.slug}>
                                     <Link
                                         href={`/courses/${course.slug}`}
-                                        className="text-sm text-white/55 hover:text-white transition-colors"
+                                        className={linkClass}
                                     >
                                         {course.name}
                                     </Link>
@@ -195,19 +193,20 @@ export default function Footer() {
                     </div>
 
                     {/* Social Media */}
-                    <div>
-                        <h3 className="text-sm font-semibold text-white/70 mb-4">
+
+                    <div className="col-span-2 lg:col-span-3 lg:text-right">
+                        <h3 className="mb-4 text-sm font-semibold text-white/70">
                             Social Media
                         </h3>
-                        <div className="flex flex-col gap-4 footer-social">
+                        <div className="footer-social flex flex-col gap-4 lg:items-end">
                             {socialLinks.map((social) => (
                                 <a
                                     key={social.name}
                                     href={social.href}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="flex h-5 w-5 items-center justify-center text-white/50 hover:text-white transition-colors"
                                     aria-label={social.name}
+                                    className="flex h-6 w-6 items-center justify-center text-white/50 transition-colors hover:text-white"
                                 >
                                     <social.icon />
                                 </a>
@@ -216,24 +215,24 @@ export default function Footer() {
                     </div>
                 </div>
 
-                {/* Bottom Bar */}
-                <div className="mt-12 flex flex-col gap-4 border-t border-white/10 pt-6 text-xs text-white/30 sm:flex-row sm:items-center sm:justify-between">
-                    <div className="flex flex-wrap gap-4">
+                {/* Bottom bar */}
+                <div className="mt-12 flex flex-col gap-4 border-t border-white/10 pt-6 text-xs text-white/40 sm:flex-row sm:items-center sm:justify-between">
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
                         <Link
                             href="/privacy"
-                            className="hover:text-white/60 transition-colors"
+                            className="transition-colors hover:text-white/70"
                         >
                             Privacy policy
                         </Link>
                         <span className="text-white/20">|</span>
                         <span>
-                            @Copyright 2026 | Design & developed by Nextupgrad
+                            &copy; 2026 | Design &amp; developed by Nextupgrad
                             Web Solutions Pvt. Ltd.
                         </span>
                     </div>
                     <Link
                         href="/terms"
-                        className="hover:text-white/60 transition-colors"
+                        className="transition-colors hover:text-white/70"
                     >
                         Terms of Use
                     </Link>

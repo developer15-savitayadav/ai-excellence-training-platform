@@ -4130,7 +4130,7 @@ export default function CoursesShow({ slug, dbCourse = null }) {
                     <div className="relative z-10 mx-auto max-w-[1240px] px-6 pt-10 sm:pt-[48px] grid lg:grid-cols-[1.1fr_0.9fr] gap-10 items-center">
                         <div className="hero-left">
                             <RevealDiv>
-                                <div className="hero-eyebrow inline-flex items-center gap-2 px-4 py-1.5 rounded-full  border border-violet/15 mb-6">
+                                <div className="hero-eyebrow inline-flex items-center gap-2    mb-6">
                                     <span className="relative flex h-2 w-2">
                                         <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-violet opacity-75" />
                                         <span className="relative inline-flex h-2 w-2 rounded-full bg-violet" />
@@ -4277,7 +4277,7 @@ export default function CoursesShow({ slug, dbCourse = null }) {
                 >
                     <RevealDiv>
                         <div className="who-head mb-10">
-                            <p className="who-eyebrow mb-2 inline-flex items-center gap-2 rounded-full border border-black/10 bg-white/60 px-4 py-1.5 text-[12px] font-semibold uppercase tracking-[0.15em] text-black/70 backdrop-blur-sm">
+                            <p className="who-eyebrow mb-2 inline-flex items-center gap-2  text-[12px] font-semibold uppercase tracking-[0.15em] text-black/70 backdrop-blur-sm">
                                 <span className="w-1.5 h-1.5 rounded-full bg-[#982cdc] animate-pulse" />
                                 WHO IT&apos;S FOR
                             </p>
@@ -4298,7 +4298,7 @@ export default function CoursesShow({ slug, dbCourse = null }) {
 
                             return (
                                 <RevealDiv>
-                                    <div className="relative h-[325px] sm:h-[360px] lg:h-[325px] overflow-hidden rounded-[18px] group curser-pointer ">
+                                    <div className="relative h-[325px] sm:h-[360px] lg:h-[325px] overflow-hidden rounded-[18px] group  ">
                                         <img
                                             src={student?.img}
                                             alt="Students"
@@ -4354,7 +4354,6 @@ export default function CoursesShow({ slug, dbCourse = null }) {
                         px-3
                         overflow-hidden
                         group
-                        curser-pointer
                         transition-all
                         duration-300
                         hover:-translate-y-0.5
@@ -4419,7 +4418,6 @@ export default function CoursesShow({ slug, dbCourse = null }) {
                             sm:px-4
                             overflow-hidden
                             group
-                            curser-pointer
                             transition-all
                             duration-300
                             hover:-translate-y-0.5
@@ -4462,7 +4460,7 @@ export default function CoursesShow({ slug, dbCourse = null }) {
                     <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.1fr] gap-8 sm:gap-10 lg:gap-16 items-center">
                         <RevealDiv>
                             <div className="problem-head">
-                                <p className="problem-eyebrow mb-2 inline-flex items-center gap-2 rounded-full border border-black/10 bg-white/60 px-4 py-1.5 text-[12px] font-semibold uppercase tracking-[0.15em] text-black/70 backdrop-blur-sm">
+                                <p className="problem-eyebrow mb-2 inline-flex items-center gap-2   text-[12px] font-semibold uppercase tracking-[0.15em] text-black/70 backdrop-blur-sm">
                                     <span className="w-1.5 h-1.5 rounded-full bg-[#982cdc] animate-pulse" />
                                     THE PROBLEM
                                 </p>
@@ -4584,7 +4582,7 @@ export default function CoursesShow({ slug, dbCourse = null }) {
                         <div className="rounded-[22px] bg-white border border-black/[0.04] shadow-[0_12px_40px_rgba(152,44,220,0.06)] p-6 sm:p-10 lg:p-12">
                             <div className="grid grid-cols-1 lg:grid-cols-[280px_minmax(0,1fr)] gap-8 sm:gap-10 lg:gap-12 items-start">
                                 <div className="outcome-head flex flex-col items-start">
-                                    <p className="outcome-eyebrow mb-2 inline-flex items-center gap-2 rounded-full border border-black/10 bg-white/60 px-4 py-1.5 text-[12px] font-semibold uppercase tracking-[0.15em] text-black/70 backdrop-blur-sm">
+                                    <p className="outcome-eyebrow mb-2 inline-flex items-center gap-2   text-[12px] font-semibold uppercase tracking-[0.15em] text-black/70 backdrop-blur-sm">
                                         <span className="w-1.5 h-1.5 rounded-full bg-[#982cdc] animate-pulse" />
                                         LEARNING OUTCOMES
                                     </p>
@@ -4651,7 +4649,7 @@ export default function CoursesShow({ slug, dbCourse = null }) {
                 <div className="mx-auto max-w-[1240px] px-6">
                     <RevealDiv>
                         <div className="text-center mb-12">
-                            <p className="mb-2 inline-flex items-center gap-2 rounded-full border border-black/10 bg-white/60 px-4 py-1.5 text-[12px] font-semibold uppercase tracking-[0.15em] text-black/70 backdrop-blur-sm">
+                            <p className="mb-2 inline-flex items-center gap-2   text-[12px] font-semibold uppercase tracking-[0.15em] text-black/70 backdrop-blur-sm">
                                 <span className="w-1.5 h-1.5 rounded-full bg-[#982cdc] animate-pulse" />
                                 HOW IT WORKS
                             </p>
@@ -4727,7 +4725,7 @@ export default function CoursesShow({ slug, dbCourse = null }) {
             >
                 <RevealDiv>
                     <div className="py-16 sm:py-20 text-center">
-                        <p className="mb-2 inline-flex items-center gap-2 rounded-full border border-black/10 bg-white/60 px-4 py-1.5 text-[12px] font-semibold uppercase tracking-[0.15em] text-black/70 backdrop-blur-sm">
+                        <p className="mb-2 inline-flex items-center gap-2   text-[12px] font-semibold uppercase tracking-[0.15em] text-black/70 backdrop-blur-sm">
                             <span className="w-1.5 h-1.5 rounded-full bg-[#982cdc] animate-pulse" />
                             TOOLS
                         </p>
@@ -4923,7 +4921,7 @@ export default function CoursesShow({ slug, dbCourse = null }) {
                 <div className="mx-auto max-w-[1240px] px-6">
                     <RevealDiv>
                         <div className="final-head max-w-[720px] mb-12">
-                            <p className="final-eyebrow mb-2 inline-flex items-center gap-2 rounded-full border border-black/10 bg-white/60 px-4 py-1.5 text-[12px] font-semibold uppercase tracking-[0.15em] text-black/70 backdrop-blur-sm">
+                            <p className="final-eyebrow mb-2 inline-flex items-center gap-2   text-[12px] font-semibold uppercase tracking-[0.15em] text-black/70 backdrop-blur-sm">
                                 <span className="w-1.5 h-1.5 rounded-full bg-[#982cdc] animate-pulse" />
                                 THE FINAL PROJECT
                             </p>
@@ -4940,7 +4938,7 @@ export default function CoursesShow({ slug, dbCourse = null }) {
                         {detail.finalProject.tracks.map((track, i) => (
                             <RevealDiv key={i} delay={(i % 3) * 60}>
                                 <div className="h-full min-h-[150px] rounded-[18px] bg-white border border-black/[0.05] p-6 flex flex-col gap-4 hover:-translate-y-0.5 hover:shadow-[0_10px_30px_rgba(152,44,220,0.08)] transition-all duration-300">
-                                    <span className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white/60 px-3 py-1 text-[9px] font-semibold uppercase tracking-[0.15em] text-black/70 backdrop-blur-sm">
+                                    <span className="inline-flex items-center gap-2   text-[9px] font-semibold uppercase tracking-[0.15em] text-black/70 backdrop-blur-sm">
                                         Track {String(i + 1).padStart(2, "0")}
                                     </span>
                                     <div>
@@ -4959,7 +4957,7 @@ export default function CoursesShow({ slug, dbCourse = null }) {
                     <RevealDiv delay={120}>
                         <div className="mt-8 flex flex-col sm:flex-row sm:items-center gap-4 rounded-[18px] bg-white border border-black/[0.05] px-6 sm:px-8 py-6">
                             <div className="flex-1">
-                                <p className="mb-1.5 inline-flex items-center gap-2 rounded-full border border-black/10 bg-white/60 px-4 py-1.5 text-[12px] font-semibold uppercase tracking-[0.15em] text-black/70 backdrop-blur-sm">
+                                <p className="mb-1.5 inline-flex items-center gap-2   text-[12px] font-semibold uppercase tracking-[0.15em] text-black/70 backdrop-blur-sm">
                                     <span className="w-1.5 h-1.5 rounded-full bg-[#982cdc] animate-pulse" />
                                     Grading & outcome
                                 </p>
@@ -5013,7 +5011,7 @@ export default function CoursesShow({ slug, dbCourse = null }) {
                         </RevealDiv>
 
                         <RevealDiv delay={100}>
-                            <p className="mb-2 inline-flex items-center gap-2 rounded-full border border-black/10 bg-white/60 px-4 py-1.5 text-[12px] font-semibold uppercase tracking-[0.15em] text-black/70 backdrop-blur-sm">
+                            <p className="mb-2 inline-flex items-center gap-2   text-[12px] font-semibold uppercase tracking-[0.15em] text-black/70 backdrop-blur-sm">
                                 <span className="w-1.5 h-1.5 rounded-full bg-[#982cdc] animate-pulse" />
                                 YOUR INSTRUCTOR
                             </p>
@@ -5090,7 +5088,7 @@ export default function CoursesShow({ slug, dbCourse = null }) {
                 <div className="mx-auto max-w-[1240px] px-6">
                     <RevealDiv>
                         <div className="text-center mb-12">
-                            <p className="mb-2 inline-flex items-center gap-2 rounded-full border border-black/10 bg-white/60 px-4 py-1.5 text-[12px] font-semibold uppercase tracking-[0.15em] text-black/70 backdrop-blur-sm">
+                            <p className="mb-2 inline-flex items-center gap-2   text-[12px] font-semibold uppercase tracking-[0.15em] text-black/70 backdrop-blur-sm">
                                 <span className="w-1.5 h-1.5 rounded-full bg-[#982cdc] animate-pulse" />
                                 PRICING
                             </p>
@@ -5113,7 +5111,7 @@ export default function CoursesShow({ slug, dbCourse = null }) {
                         {/* Price card */}
                         <RevealDiv>
                             <div className="h-full rounded-[22px] bg-white border border-black/[0.05] shadow-[0_12px_40px_rgba(152,44,220,0.08)] p-6 sm:p-10">
-                                <p className="mb-2 inline-flex items-center gap-2 rounded-full border border-black/10 bg-white/60 px-4 py-1.5 text-[12px] font-semibold uppercase tracking-[0.15em] text-black/70 backdrop-blur-sm">
+                                <p className="mb-2 inline-flex items-center gap-2   text-[12px] font-semibold uppercase tracking-[0.15em] text-black/70 backdrop-blur-sm">
                                     <span className="w-1.5 h-1.5 rounded-full bg-[#982cdc] animate-pulse" />
                                     Course fee
                                 </p>
@@ -5177,7 +5175,7 @@ export default function CoursesShow({ slug, dbCourse = null }) {
                         {/* Includes card */}
                         <RevealDiv delay={100} className="h-full">
                             <div className="h-full rounded-[22px] bg-white border border-black/[0.05] p-6 sm:p-10">
-                                <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-black/10 bg-white/60 px-4 py-1.5 text-[12px] font-semibold uppercase tracking-[0.15em] text-black/70 backdrop-blur-sm">
+                                <p className="mb-5 inline-flex items-center gap-2   text-[12px] font-semibold uppercase tracking-[0.15em] text-black/70 backdrop-blur-sm">
                                     <span className="w-1.5 h-1.5 rounded-full bg-[#982cdc] animate-pulse" />
                                     {detail.pricingHeadline
                                         ? "Includes"

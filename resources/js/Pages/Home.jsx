@@ -242,10 +242,8 @@ const trustedBrands = [
 function SectionLabel({ children, light = false }) {
     return (
         <div
-            className={`mb-3 inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-[10px] font-semibold uppercase tracking-[0.15em] backdrop-blur-sm transition-colors duration-300 ${
-                light
-                    ? "border-white/15 bg-white/10 text-white/85 hover:bg-white/15"
-                    : "border-black/10 bg-white/60 text-black/70 hover:bg-white/80"
+            className={`mb-3 inline-flex items-center gap-2  text-[12px] font-semibold uppercase tracking-[0.15em]   transition-colors duration-300 ${
+                light ? "    text-white/85  " : "  text-black/70  "
             }`}
         >
             <span
@@ -450,7 +448,7 @@ function LearnSkillSection() {
                 ref={ref}
                 aria-label="Learn Skill That Matters."
                 style={{ fontFamily: "'Poppins', sans-serif" }}
-                className="relative mx-auto max-w-[1200px] text-[clamp(2.35rem,9.2vw,9.2rem)] font-bold uppercase leading-[1.06] tracking-[-0.03em] text-[#0a0a0a]"
+                className="relative mx-auto max-w-[1200px] w-[820px] text-[clamp(2.35rem,7.2vw,9.2rem)] font-bold uppercase leading-[1.06] tracking-[-0.03em] text-[#0a0a0a]"
             >
                 <span className="block overflow-hidden">
                     <SplitText text={line1} inView={inView} />
@@ -733,7 +731,7 @@ function OfferCourseCard({ course }) {
                 <h3 className="text-xl leading-7 font-bold text-black mb-2 min-h-[56px] whitespace-pre-line">
                     {course.title}
                 </h3>
-                <p className="text-sm text-black/60 leading-relaxed">
+                <p className="text-[14px] text-black/60 leading-relaxed">
                     {course.description}
                 </p>
                 <div className="mt-4 pt-4 border-t border-black/5 flex items-center justify-between gap-3">
@@ -844,7 +842,7 @@ export default function Home() {
 
     return (
         <PublicLayout overlayNav>
-            <div className="home-fonts min-h-screen overflow-hidden bg-[#f5f5f2] text-[#080909]" >
+            <div className="home-fonts min-h-screen overflow-hidden bg-[#f5f5f2] text-[#080909]">
                 {/* HERO */}
                 <section className="relative flex min-h-[610px] items-center justify-center overflow-hidden px-5 pb-16 pt-16 bg-[#f5f5f2]">
                     <div class="hero-glow" aria-hidden="true"></div>
@@ -853,7 +851,7 @@ export default function Home() {
                     <div className="absolute right-0 bottom-0 h-[300px] w-[400px] rounded-full bg-[radial-gradient(circle,rgba(238,195,105,.12),transparent_68%)] blur-3xl" />
 
                     <div className="relative z-10 mx-auto w-full max-w-[1200px] text-center mt-28 ">
-                        <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-black/10 bg-white/60 px-4 py-1.5 text-[12px] font-semibold uppercase tracking-[0.15em] text-black/70 backdrop-blur-sm">
+                        <div className="mb-3 inline-flex items-center gap-2   text-[12px] font-semibold uppercase tracking-[0.15em] text-black/70 backdrop-blur-sm">
                             <span className="w-1.5 h-1.5 rounded-full bg-[#982cdc] animate-pulse " />
                             AI EXECELLENCE ACADEMY
                         </div>
@@ -993,9 +991,9 @@ export default function Home() {
 
                 {/* PARTNER STRIP */}
                 <div className="relative overflow-hidden py-8 marquee">
-                    <div className="mb-6 flex justify-center">
-                        <div className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white/60 px-4 py-1.5 text-[12px] font-semibold uppercase tracking-[0.15em] text-black/70 backdrop-blur-sm">
-                            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#982cdc]" />
+                    <div className="mb-16 flex justify-center">
+                        <div className="inline-flex items-center gap-2  text-[12px] font-semibold uppercase tracking-[0.15em] text-black/70 backdrop-blur-sm">
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#982cdc] animate-pulse " />
                             Trusted by leading companies
                         </div>
                     </div>
@@ -1025,9 +1023,6 @@ export default function Home() {
                 {/* LEARN SKILL THAT MATTERS */}
                 <LearnSkillSection />
 
-                {/*AI TOOLS */}
-{/* <AiToolsSection /> */}
-
                 {/* NUMBERS */}
                 <section className="relative overflow-hidden bg-[#070d0d] px-5 py-14 sm:py-16 lg:py-20 text-white ">
                     {/* World map background */}
@@ -1050,7 +1045,7 @@ export default function Home() {
                         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-8">
                             {/* Left heading */}
                             <div className="max-w-[320px]">
-                                <h2 className="text-[clamp(28px,4vw,42px)] font-semibold leading-[1.15] tracking-[-0.03em] text-white">
+                                <h2 className="text-[clamp(28px,4vw,38px)] font-bold leading-[1.08] tracking-[-0.04em]   text-white">
                                     The Numbers
                                     <br />
                                     Behind Success
@@ -1168,15 +1163,17 @@ export default function Home() {
                         </Animate>
                     </div>
                 </section>
+                {/*AI TOOLS */}
+                <AiToolsSection />
                 {/* OUR COURSES */}
                 <section className="overflow-hidden px-5 py-20 bg-[#f5f5f2]">
                     <div className="mx-auto max-w-[1200px]">
                         <div className="text-center">
-                            <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-black/10 bg-white/60 px-4 py-1.5 text-[12px] font-semibold uppercase tracking-[0.15em] text-black/70 backdrop-blur-sm">
+                            <div className="mb-3 inline-flex items-center gap-2   text-[12px] font-semibold uppercase tracking-[0.15em] text-black/70 backdrop-blur-sm">
                                 <span className="w-1.5 h-1.5 rounded-full bg-[#982cdc] animate-pulse" />
                                 OUR COURSES
                             </div>
-                            <h2 className="text-[clamp(2rem,4vw,3.2rem)] font-bold tracking-[-0.04em] text-black">
+                            <h2 className="text-[clamp(28px,4vw,38px)] font-bold leading-[1.08] tracking-[-0.04em] text-black">
                                 Our Programs at a Glance
                             </h2>
 
@@ -1326,8 +1323,12 @@ export default function Home() {
                         </div>
 
                         <div className="mt-10 flex justify-center">
-                            <Link href="/courses" className="btn-cta">
-                                View Full Course Catalog →
+                            <Link
+                                href="/courses"
+                                className="btn-cta inline-flex items-center justify-center gap-2"
+                            >
+                                <span>View Full Course Catalog</span>
+                                <ArrowRight size={14} />
                             </Link>
                         </div>
                     </div>
@@ -1339,7 +1340,7 @@ export default function Home() {
                     <div className="mx-auto max-w-[1200px] ">
                         <div className="grid gap-10 lg:grid-cols-[.8fr_1.2fr]  items-center ">
                             <div className="why-head">
-                                <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-black/10 bg-white/60 px-4 py-1.5 text-[12px] font-semibold uppercase tracking-[0.15em] text-black/70 backdrop-blur-sm">
+                                <div className="mb-3 inline-flex items-center gap-2   text-[12px] font-semibold uppercase tracking-[0.15em] text-black/70 backdrop-blur-sm">
                                     <span className="w-1.5 h-1.5 rounded-full bg-[#982cdc] animate-pulse" />
                                     WHY US?
                                 </div>
@@ -1426,7 +1427,7 @@ export default function Home() {
                 <section className="px-5 py-20 bg-[#f5f5f2] overflow-hidden">
                     <div className="mx-auto max-w-[1200px]">
                         <div className="text-center mb-12">
-                            <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-black/10 bg-white/60 px-4 py-1.5 text-[12px] font-semibold uppercase tracking-[0.15em] text-black/70 backdrop-blur-sm">
+                            <div className="mb-3 inline-flex items-center gap-2   text-[12px] font-semibold uppercase tracking-[0.15em] text-black/70 backdrop-blur-sm">
                                 <span className="w-1.5 h-1.5 rounded-full bg-[#982cdc] animate-pulse" />
                                 OUR MENTORS
                             </div>
@@ -1440,7 +1441,7 @@ export default function Home() {
                                 </span>
                             </h2>
 
-                            <p className="mx-auto mt-4 max-w-[500px] text-[clamp(15px,1.1vw,17px)] leading-[1.6] text-black/50">
+                            <p className="mx-auto mt-3 max-w-[500px] text-[14px] leading-[1.45] text-black/80 sm:text-base">
                                 Learn directly from industry practitioners
                                 who've built and shipped real AI products.
                             </p>
@@ -1474,7 +1475,7 @@ export default function Home() {
                         <div className="flex items-end justify-between gap-6">
                             <div>
                                 <SectionLabel light>WHO WE TRAIN</SectionLabel>
-                                <h2 className="text-[28px] font-semibold leading-[1] tracking-[-.05em] sm:text-[32px]">
+                                <h2 className="text-[clamp(28px,4vw,38px)] font-bold leading-[1.08] tracking-[-0.04em]   text-white">
                                     Who We
                                     <br />
                                     Train.
@@ -1551,20 +1552,18 @@ export default function Home() {
                 <section className="px-5 py-12 sm:py-14 md:py-16 lg:py-20 bg-[#f5f5f2] overflow-hidden">
                     <div className="mx-auto max-w-[1200px]">
                         <div className="text-center mb-8 lg:mb-12">
-                            <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-black/10 bg-white/60 px-4 py-1.5 text-[12px] font-semibold uppercase tracking-[0.15em] text-black/70 backdrop-blur-sm">
+                            <div className="mb-3 inline-flex items-center gap-2   text-[12px] font-semibold uppercase tracking-[0.15em] text-black/70 backdrop-blur-sm">
                                 <span className="w-1.5 h-1.5 rounded-full bg-[#982cdc] animate-pulse" />
                                 TESTIMONIAL
                             </div>
 
                             <h2 className="text-[clamp(28px,4vw,42px)] font-bold tracking-[-0.04em] text-black">
-                                Real People. Real Results.
+                                Real People.
                                 <br />
-                                <span className="text-black/60 text-[clamp(18px,1.5vw,24px)] font-normal mt-2 block">
-                                    feedback
-                                </span>
+                                <span className=" ">Real Results.</span>
                             </h2>
 
-                            <p className="mx-auto mt-4 max-w-[500px] text-[clamp(15px,1.1vw,17px)] leading-[1.6] text-black/50">
+                            <p className="mx-auto mt-3 max-w-[500px] text-[14px] leading-[1.45] text-black/80 sm:text-base">
                                 See what our users are truly accomplishing with
                                 honest, and project-based reviews
                             </p>
@@ -1650,7 +1649,7 @@ export default function Home() {
                 {/* FINAL CTA */}
                 <section className="border-t border-black/5 px-5 py-24 text-center bg-[#f5f5f2]">
                     <div className="mx-auto max-w-[700px]">
-                        <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-black/10 bg-white/60 px-4 py-1.5 text-[12px] font-semibold uppercase tracking-[0.15em] text-black/70 backdrop-blur-sm">
+                        <div className="mb-3 inline-flex items-center gap-2   text-[12px] font-semibold uppercase tracking-[0.15em] text-black/70 backdrop-blur-sm">
                             <span className="w-1.5 h-1.5 rounded-full bg-[#982cdc] animate-pulse" />
                             START YOUR JOURNEY
                         </div>

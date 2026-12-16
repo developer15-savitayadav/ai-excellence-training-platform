@@ -4,7 +4,7 @@ import RevealDiv from "./RevealDiv";
 function EyeBrow({ children, color = "violet" }) {
     return (
         <div className="relative z-10 mx-auto w-full max-w-[950px] text-center">
-            <div className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white/60 px-4 py-1.5 text-xs font-medium uppercase text-black/70 backdrop-blur-sm">
+            <div className="inline-flex items-center gap-2   text-xs font-medium uppercase text-black/70 backdrop-blur-sm">
                 <span
                     className={`h-1.5 w-1.5 rounded-full animate-pulse ${
                         color === "lime"

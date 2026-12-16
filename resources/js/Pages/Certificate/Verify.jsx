@@ -83,7 +83,7 @@ export default function Verify({ issuer, searched = '', result = null }) {
 
             <div className="mx-auto max-w-3xl space-y-8 px-4 py-14 sm:px-6 sm:py-20">
                 <div className="text-center">
-                    <span className="inline-flex items-center gap-2 rounded-full border border-black/[0.08] bg-white px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">
+                    <span className="inline-flex items-center gap-2   text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">
                         <ShieldCheck className="h-3.5 w-3.5 text-violet" /> Official verification portal
                     </span>
                     <h1 className="mt-4 font-display text-3xl font-bold tracking-tight text-body sm:text-4xl">

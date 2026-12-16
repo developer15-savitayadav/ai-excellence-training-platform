@@ -4,7 +4,7 @@ import PublicLayout from "../../Layouts/PublicLayout";
 function EyeBrow({ children, color = "violet" }) {
     return (
         <div className="relative z-10 mx-auto w-full max-w-[950px] text-center">
-            <div className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white/60 px-4 py-1.5 text-[12px] font-semibold tracking-[0.15em] text-black/70 backdrop-blur-sm uppercase">
+            <div className="inline-flex items-center gap-2  text-[12px] font-semibold tracking-[0.15em] text-black/70 backdrop-blur-sm uppercase">
                 <span
                     className={`w-1.5 h-1.5 rounded-full animate-pulse ${color === "lime" ? "bg-[#eec369]" : "bg-[#982cdc]"}`}
                 />
@@ -608,7 +608,7 @@ export default function CoursesIndex() {
 
                             return (
                                 <RevealDiv>
-                                    <div className="relative h-[325px] sm:h-[360px] lg:h-[325px] curser-pointer overflow-hidden rounded-[18px] group ">
+                                    <div className="relative h-[325px] sm:h-[360px] lg:h-[325px]  overflow-hidden rounded-[18px] group ">
                                         <img
                                             src={student?.img}
                                             alt="Students"
@@ -656,7 +656,6 @@ export default function CoursesIndex() {
 
                                 overflow-hidden
                                 group
-                                curser-pointer
                                 transition-all
                                 duration-300
                                 hover:-translate-y-0.5
