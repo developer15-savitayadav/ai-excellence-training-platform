@@ -455,15 +455,18 @@ function CategorySection({ tier, index }) {
     );
 }
 
-export default function CoursesIndex() {
+export default function CoursesIndex({ courses = [], filters = {} }) {
     const [activeTier, setActiveTier] = useState("all");
+    const search = filters.search ?? "";
+    const tiers = TIERS;
 
-   const tiers = TIERS;
-
-    const filteredTiers =
-        activeTier === "all"
-            ? tiers
-            : tiers.filter((t) => t.key === activeTier);
+    // Scroll to the results after a search
+    useEffect(() => {
+        if (!search) return;
+        document
+            .getElementById("course-results")
+            ?.scrollIntoView({ behavior: "smooth" });
+    }, [search]);
 
     return (
         <PublicLayout>
@@ -573,13 +576,45 @@ export default function CoursesIndex() {
 
                 {/* ═══════════════ COURSE CATEGORY SECTIONS ═══════════════ */}
                 <div
-                    key={activeTier}
-                    className="mx-auto max-w-[1240px] px-6 pb-20 space-y-16"
-                >
-                    {filteredTiers.map((tier, i) => (
-                        <CategorySection key={tier.key} tier={tier} index={i} />
+    id="course-results"
+    key={search || activeTier}
+    className="mx-auto max-w-[1240px] scroll-mt-28 px-6 pb-20 space-y-16"
+>
+    {search ? (
+        <div>
+            <div className="mb-8 flex flex-wrap items-center justify-between gap-3">
+                <h2 className="font-display text-[22px] font-bold text-black sm:text-[26px]">
+                    {courses.length} {courses.length === 1 ? "result" : "results"} for “{search}”
+                </h2>
+                <Link href="/courses" className="text-sm font-semibold text-violet hover:underline">
+                    Show all courses
+                </Link>
+            </div>
+
+            {courses.length > 0 ? (
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
+                    {courses.map((course) => (
+                        <CourseCard
+                            key={course.id}
+                            course={{
+                                ...course,
+                                tagline: course.tagline || course.subtitle || course.description,
+                            }}
+                        />
                     ))}
                 </div>
+            ) : (
+                <p className="text-black/60">
+                    No courses match your search. Try a different keyword.
+                </p>
+            )}
+        </div>
+    ) : (
+        filteredTiers.map((tier, i) => (
+            <CategorySection key={tier.key} tier={tier} index={i} />
+        ))
+    )}
+</div>
 
                 {/* ═══════════════ WHO IT'S FOR ═══════════════ */}
                 <div

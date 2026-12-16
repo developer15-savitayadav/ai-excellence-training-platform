@@ -43,7 +43,7 @@ const emptyForm = {
     prerequisite: '',
     takeaway: '',
     sort_order: 0,
-};
+}; 
 
 export default function Index({ courses, filters, instructors, categories, stats }) {
     const [q, setQ] = useState(filters.q || '');

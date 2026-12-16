@@ -9,13 +9,45 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class Course extends Model
 {
     protected $fillable = [
-        'instructor_id', 'category', 'status', 'description', 'rating', 'review_count',
-        'title', 'slug', 'subtitle', 'tagline', 'duration', 'hours', 'lesson_count',
-        'schedule', 'price', 'original_price', 'level', 'tier', 'badge', 'emi', 'flagship',
-        'for_whom', 'image', 'prerequisite', 'takeaway', 'upgrade',
-        'cta', 'cta_note', 'difference', 'why_it_matters', 'learning',
-        'career_services', 'included', 'months', 'phases', 'tracks',
-        'college_services', 'college_note', 'sort_order',
+        'instructor_id',
+        'category',
+        'status',
+        'description',
+        'rating',
+        'review_count',
+        'title',
+        'slug',
+        'subtitle',
+        'tagline',
+        'duration',
+        'hours',
+        'lesson_count',
+        'schedule',
+        'price',
+        'original_price',
+        'level',
+        'tier',
+        'badge',
+        'emi',
+        'flagship',
+        'for_whom',
+        'image',
+        'prerequisite',
+        'takeaway',
+        'upgrade',
+        'cta',
+        'cta_note',
+        'difference',
+        'why_it_matters',
+        'learning',
+        'career_services',
+        'included',
+        'months',
+        'phases',
+        'tracks',
+        'college_services',
+        'college_note',
+        'sort_order',
     ];
 
     protected $casts = [
@@ -60,6 +92,20 @@ class Course extends Model
         return $query->where('status', 'published');
     }
 
+    public function scopeSearch($query, ?string $term)
+    {
+        $term = trim((string) $term);
+
+        if ($term === '') {
+            return $query;
+        }
+
+        return $query->where(function ($q) use ($term) {
+            foreach (['title', 'subtitle', 'tagline', 'category', 'description'] as $column) {
+                $q->orWhere($column, 'like', "%{$term}%");
+            }
+        });
+    }
     /** Numeric hours parsed from strings such as "48 hrs" or "3 months". */
     public function hoursValue(): int
     {

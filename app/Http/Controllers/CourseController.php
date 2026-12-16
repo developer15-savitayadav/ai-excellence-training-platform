@@ -132,8 +132,8 @@ private function normalizeSearch(Request $request): string
 
 private function searchQuery(string $search): Builder
 {
-    // Max 5 words, har word title/subtitle/slug mein kahin hona chahiye
-    $words = array_slice(array_filter(explode(' ', $search)), 0, 5);
+    // Up to 5 words; each word must match at least one column
+    $words = array_slice(array_filter(explode(' ', $search), 'strlen'), 0, 5);
 
     $query = Course::query()->published();
 
@@ -141,9 +141,9 @@ private function searchQuery(string $search): Builder
         $like = '%' . addcslashes($word, '%_\\') . '%';
 
         $query->where(function ($q) use ($like) {
-            $q->where('title', 'like', $like)
-                ->orWhere('subtitle', 'like', $like)
-                ->orWhere('slug', 'like', $like);
+            foreach (['title', 'subtitle', 'slug', 'category', 'description'] as $column) {
+                $q->orWhere($column, 'like', $like);
+            }
         });
     }
 
