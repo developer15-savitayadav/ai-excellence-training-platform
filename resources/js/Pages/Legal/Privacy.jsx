@@ -34,7 +34,7 @@ export default function Privacy() {
         <main className="min-h-screen bg-[#F5F5F2] text-body">
             <Head title="Privacy Policy" />
 
-            <header className="relative overflow-hidden bg-[linear-gradient(135deg,#982cdc,#eec369)] px-5 pb-14 pt-28 text-white sm:px-6 sm:pb-20 sm:pt-32">
+            <header className="relative overflow-hidden bg-[linear-gradient(135deg,#982cdc,#eec369)] px-5 pb-12 pt-24 text-white sm:px-6 sm:pb-16 sm:pt-28">
                 <div className="pointer-events-none absolute inset-0">
                     <div className="absolute -left-24 -top-24 h-72 w-72 rounded-full bg-white/15 blur-3xl" />
                     <div className="absolute right-[-6rem] top-10 h-80 w-80 rounded-full bg-black/10 blur-3xl" />
@@ -42,36 +42,77 @@ export default function Privacy() {
                     <div className="absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.18)_1px,transparent_1px)] [background-size:22px_22px] opacity-20" />
                 </div>
 
-                <div className="relative mx-auto max-w-[1100px]">
-                    <div className="flex flex-col items-start gap-6">
-                        <Link
-                            href="/"
-                            className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm text-white/80 backdrop-blur-sm transition-all duration-200 hover:border-white/30 hover:bg-white/10 hover:text-white"
+                <div className="relative mx-auto flex w-full max-w-[1100px] flex-col items-start">
+                    <Link
+                        href="/"
+                        className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm text-white/80 backdrop-blur-sm transition-all duration-200 hover:border-white/30 hover:bg-white/10 hover:text-white"
+                    >
+                        <svg
+                            aria-hidden="true"
+                            className="h-4 w-4"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2"
                         >
+                            <path
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                d="M15 19l-7-7 7-7"
+                            />
+                        </svg>
+                        Back to home
+                    </Link>
+
+                    <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-white">
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#eec369]" />
+                        Legal
+                    </div>
+
+                    <h1 className="mt-4 font-display text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">
+                        Privacy Policy
+                    </h1>
+                    <p className="mt-4 max-w-2xl text-base leading-7 text-white/85 sm:text-lg sm:leading-8">
+                        How AI Excellence Academy collects, uses and protects
+                        your personal information.
+                    </p>
+
+                    <div className="mt-6 flex flex-wrap items-center gap-3 text-sm text-white/85">
+                        <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-4 py-2 ring-1 ring-white/20">
                             <svg
                                 aria-hidden="true"
-                                className="h-4 w-4"
+                                className="h-4 w-4 text-white"
                                 viewBox="0 0 24 24"
                                 fill="none"
                                 stroke="currentColor"
-                                strokeWidth="2"
+                                strokeWidth="1.8"
                             >
                                 <path
                                     strokeLinecap="round"
                                     strokeLinejoin="round"
-                                    d="M15 19l-7-7 7-7"
+                                    d="M8 7V3m8 4V3m-9 8h10m-12 9h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v11a2 2 0 002 2z"
                                 />
                             </svg>
-                            Back to home
-                        </Link>
-
-                        <div className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-white">
-                            <span className="h-1.5 w-1.5 rounded-full bg-[#eec369]" />
-                            Legal
-                        </div>
+                            Last updated: 11 December 2026
+                        </span>
+                        <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-4 py-2 ring-1 ring-white/20">
+                            <svg
+                                aria-hidden="true"
+                                className="h-4 w-4 text-white"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="1.8"
+                            >
+                                <path
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    d="M9 12l2 2 4-5m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                                />
+                            </svg>
+                            {sections.length} sections
+                        </span>
                     </div>
-
-                    {/* your heading and other content stay here */}
                 </div>
             </header>
 

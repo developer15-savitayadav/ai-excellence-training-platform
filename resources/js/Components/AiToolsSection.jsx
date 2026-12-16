@@ -56,6 +56,7 @@ const TOOL_LOGOS = {
     "Label Studio": "/assets/images/AITools/label-studio.png",
     DVC: "/assets/images/AITools/DVC.png",
     OpenCV: "/assets/images/AITools/OpenCV-logo.png",
+    LiteLLM: "/assets/images/AITools/Blue.png",
 };
 const COLLAPSED_COUNT = 9;
 
