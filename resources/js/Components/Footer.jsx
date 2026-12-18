@@ -38,7 +38,7 @@ function Logo() {
             <img
                 src="/assets/images/logoExtra1.png"
                 alt="AI Execellence Academy"
-                className="h-14 w-36 object-cover sm:h-16 sm:w-40"
+                className="h-14 w-36 object-cover sm:h-18 sm:w-40"
             />
         </Link>
     );

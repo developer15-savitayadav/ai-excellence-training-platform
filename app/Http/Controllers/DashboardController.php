@@ -44,10 +44,14 @@ class DashboardController extends Controller
         ]);
     }
 
-    public function admin()
+    public function admin(Request $request)
     {
+        $range = (string) $request->query('range', '30d');
+        $from = $request->query('from');
+        $to = $request->query('to');
+
         return Inertia::render('Dashboard/Admin', [
-            'dashboard' => $this->dashboard->admin(),
+            'dashboard' => fn () => $this->dashboard->admin($range, $from, $to),
         ]);
     }
 

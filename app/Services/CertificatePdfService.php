@@ -21,11 +21,18 @@ class CertificatePdfService
             margin: 0,
         ))->build()->getDataUri();
 
+        $logoPath = public_path('assets/images/logoExtra1.png');
+        $logo = is_file($logoPath)
+            ? 'data:image/png;base64,'.base64_encode((string) file_get_contents($logoPath))
+            : null;
+
         return Pdf::loadView('certificates.pdf', [
             'c' => $certificate,
             'qr' => $qr,
             'url' => $url,
+            'verify_host' => parse_url($url, PHP_URL_HOST) ?: $url,
             'issuer' => config('certificates.issuer_name'),
+            'logo' => $logo,
         ])->setPaper('a4', 'landscape')
           ->download("certificate-{$certificate->code}.pdf");
     }

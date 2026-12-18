@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Head, router } from '@inertiajs/react';
-import { Eye, Filter, Mail, Phone, Search, Trash2 } from 'lucide-react';
+import { Download, Eye, Filter, Mail, Phone, Search, Trash2 } from 'lucide-react';
 import DashboardLayout from '../../../Layouts/DashboardLayout';
 import PageHeader from '../../../Components/dashboard/PageHeader';
 import StatCard from '../../../Components/dashboard/StatCard';
@@ -10,6 +10,7 @@ import StatusPill from '../../../Components/dashboard/StatusPill';
 import Dialog from '../../../Components/dashboard/Dialog';
 import ConfirmDialog from '../../../Components/dashboard/ConfirmDialog';
 import { selectCls, inputCls } from '../../../Components/dashboard/Form';
+import useDebouncedCallback from '../../../Components/dashboard/useDebouncedCallback';
 
 const STATUSES = ['new', 'contacted', 'enrolled', 'closed'];
 
@@ -19,6 +20,7 @@ export default function Index({ enquiries, filters, stats }) {
     const [viewing, setViewing] = useState(null);
     const [deleting, setDeleting] = useState(null);
     const [updating, setUpdating] = useState(null);
+    const [selected, setSelected] = useState([]);
 
     const applyFilters = (next = {}) => {
         router.get(
@@ -27,6 +29,12 @@ export default function Index({ enquiries, filters, stats }) {
             { preserveState: true, preserveScroll: true, replace: true },
         );
     };
+
+    const debouncedApply = useDebouncedCallback((next) => applyFilters(next), 350);
+
+    useEffect(() => {
+        setSelected([]);
+    }, [enquiries?.data]);
 
     const sortBy = (key) => {
         const direction = filters.sort === key && filters.direction === 'asc' ? 'desc' : 'asc';
@@ -150,6 +158,15 @@ export default function Index({ enquiries, filters, stats }) {
                     eyebrow="Pipeline"
                     title="Enquiries"
                     description="Every contact form submission, ready to be triaged and converted into an enrolment."
+                    breadcrumbs={[{ label: 'Admin', href: '/admin/dashboard' }, { label: 'Enquiries' }]}
+                    actions={
+                        <a
+                            href={`/admin/reports/export/enquiries${window.location.search || ''}`}
+                            className="inline-flex h-10 items-center gap-2 rounded-xl bg-body px-3.5 text-sm font-semibold text-white hover:bg-body/90"
+                        >
+                            <Download className="h-4 w-4" /> Export CSV
+                        </a>
+                    }
                 />
 
                 <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -170,7 +187,11 @@ export default function Index({ enquiries, filters, stats }) {
                         <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
                         <input
                             value={q}
-                            onChange={(e) => setQ(e.target.value)}
+                            onChange={(e) => {
+                                const value = e.target.value;
+                                setQ(value);
+                                debouncedApply({ q: value });
+                            }}
                             placeholder="Search name, email, phone, program or message"
                             className={`${inputCls} pl-10`}
                         />
@@ -196,6 +217,27 @@ export default function Index({ enquiries, filters, stats }) {
                     </div>
                 </div>
 
+                {selected.length > 0 && (
+                    <div className="flex flex-wrap items-center gap-2 rounded-xl border border-violet/20 bg-violet/[0.05] px-4 py-3 text-sm">
+                        <span className="font-semibold text-violet">{selected.length} selected</span>
+                        <select
+                            aria-label="Bulk change status"
+                            className={`${selectCls} w-auto min-w-[150px]`}
+                            defaultValue=""
+                            onChange={(e) => {
+                                const next = e.target.value;
+                                if (!next) return;
+                                selected.forEach((id) => router.patch(`/admin/enquiries/${id}`, { status: next }, { preserveScroll: true, preserveState: true }));
+                                setSelected([]);
+                            }}
+                        >
+                            <option value="" disabled>Change status to...</option>
+                            {STATUSES.map((s) => <option key={s} value={s} className="capitalize">{s}</option>)}
+                        </select>
+                        <button type="button" onClick={() => setSelected([])} className="ml-auto text-xs font-semibold text-[var(--dash-muted,#6f6e69)] hover:text-[var(--dash-text,#23231e)]">Clear</button>
+                    </div>
+                )}
+
                 <DataTable
                     columns={columns}
                     rows={enquiries.data}
@@ -203,6 +245,10 @@ export default function Index({ enquiries, filters, stats }) {
                     sort={filters.sort}
                     direction={filters.direction}
                     onSort={sortBy}
+                    selectable
+                    selectedKeys={selected}
+                    onToggleRow={(key) => setSelected((prev) => (prev.includes(key) ? prev.filter((k) => k !== key) : [...prev, key]))}
+                    onToggleAll={(checked) => setSelected(checked ? enquiries.data.map((row) => row.id) : [])}
                     emptyTitle="No enquiries found"
                     emptyText="New contact form submissions will appear here."
                     footer={<Pagination paginator={enquiries} />}

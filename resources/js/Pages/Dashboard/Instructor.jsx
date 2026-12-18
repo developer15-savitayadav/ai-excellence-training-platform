@@ -1,12 +1,5 @@
 import { Head, Link } from '@inertiajs/react';
-import {
-    ArrowRight,
-    Award,
-    BookOpen,
-    GraduationCap,
-    Star,
-    Users,
-} from 'lucide-react';
+import { ArrowRight, Award, BookOpen, GraduationCap, Star, Users } from 'lucide-react';
 import DashboardLayout from '../../Layouts/DashboardLayout';
 import PageHeader from '../../Components/dashboard/PageHeader';
 import StatCard from '../../Components/dashboard/StatCard';
@@ -44,11 +37,9 @@ export default function Instructor({ dashboard, preview = false }) {
                     eyebrow="Teaching workspace"
                     title={`Hello, ${instructor.name?.split(' ')[0] || 'Instructor'}`}
                     description={`${instructor.title || 'Instructor'}${instructor.specialization ? ` · ${instructor.specialization}` : ''}`}
+                    breadcrumbs={[{ label: 'Instructor', href: '/instructor/dashboard' }, { label: 'Dashboard' }]}
                     actions={
-                        <Link
-                            href="/instructor/dashboard#courses"
-                            className="inline-flex h-10 items-center gap-2 rounded-xl bg-body px-3.5 text-sm font-semibold text-white transition-colors hover:bg-body/90"
-                        >
+                        <Link href="/instructor/dashboard#courses" className="inline-flex h-10 items-center gap-2 rounded-xl bg-body px-3.5 text-sm font-semibold text-white transition-colors hover:bg-body/90">
                             <BookOpen className="h-4 w-4" /> My courses
                         </Link>
                     }
@@ -61,37 +52,31 @@ export default function Instructor({ dashboard, preview = false }) {
                 </div>
 
                 <div className="grid gap-5 xl:grid-cols-3">
-                    <Panel
-                        className="xl:col-span-2"
-                        title="Enrolment trend"
-                        description="New enrolments and completions across your courses."
-                    >
+                    <Panel className="xl:col-span-2" title="Enrollment trend" description="New enrollments and completions across your courses.">
                         <LineChart
                             labels={charts.months}
                             height={240}
                             series={[
-                                { name: 'Enrolments', data: charts.enrollments, color: '#982cdc' },
+                                { name: 'Enrollments', data: charts.enrollments, color: '#982cdc' },
                                 { name: 'Completions', data: charts.completions, color: '#34d399' },
                             ]}
                         />
                     </Panel>
 
                     <div className="space-y-5">
-                        <Panel title="Instructor profile" description="Public teaching profile.">
+                        <Panel title="Instructor profile" description="Your public teaching profile.">
                             <div className="flex items-center gap-3">
                                 <Avatar name={instructor.name} src={instructor.avatar} size="lg" />
                                 <div className="min-w-0">
-                                    <p className="font-display font-semibold text-body">{instructor.name}</p>
-                                    <p className="text-xs text-muted">{instructor.title || 'Instructor'}</p>
-                                    <p className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-body">
+                                    <p className="font-display font-semibold text-[var(--dash-text,#23231e)]">{instructor.name}</p>
+                                    <p className="text-xs text-[var(--dash-muted,#6f6e69)]">{instructor.title || 'Instructor'}</p>
+                                    <p className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-[var(--dash-text,#23231e)]">
                                         <Star className="h-3.5 w-3.5 fill-lime text-lime" />
                                         {instructor.rating ? instructor.rating.toFixed(1) : 'New'}
                                     </p>
                                 </div>
                             </div>
-                            {instructor.specialization && (
-                                <p className="mt-4 text-sm text-muted">{instructor.specialization}</p>
-                            )}
+                            {instructor.specialization && <p className="mt-4 text-sm text-[var(--dash-muted,#6f6e69)]">{instructor.specialization}</p>}
                             {instructor.slug && (
                                 <Link href={`/instructors/${instructor.slug}`} className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-violet hover:underline">
                                     View public profile <ArrowRight className="h-3.5 w-3.5" />
@@ -110,16 +95,12 @@ export default function Instructor({ dashboard, preview = false }) {
                         title="My courses"
                         description="Performance for each course you teach."
                         bodyClassName="p-0"
-                        action={
-                            <Link href="/admin/courses" className="inline-flex items-center gap-1 text-xs font-semibold text-violet hover:underline">
-                                Manage catalogue <ArrowRight className="h-3.5 w-3.5" />
-                            </Link>
-                        }
+                        action={preview ? <Link href="/admin/courses" className="inline-flex items-center gap-1 text-xs font-semibold text-violet hover:underline">Manage catalogue <ArrowRight className="h-3.5 w-3.5" /></Link> : null}
                     >
                         <div className="overflow-x-auto">
                             <table className="w-full min-w-[680px] text-left text-sm">
                                 <thead>
-                                    <tr className="border-b border-black/[0.06] bg-black/[0.02] text-[11px] uppercase tracking-[0.12em] text-muted">
+                                    <tr className="border-b border-[var(--dash-border,rgba(0,0,0,0.06))] bg-[var(--dash-hover,rgba(0,0,0,0.02))] text-[11px] uppercase tracking-[0.12em] text-[var(--dash-muted,#6f6e69)]">
                                         <th className="px-5 py-3 font-semibold">Course</th>
                                         <th className="px-4 py-3 font-semibold">Status</th>
                                         <th className="px-4 py-3 font-semibold">Students</th>
@@ -130,15 +111,15 @@ export default function Instructor({ dashboard, preview = false }) {
                                 </thead>
                                 <tbody>
                                     {courses.map((course) => (
-                                        <tr key={course.id} className="border-b border-black/[0.05] last:border-0 hover:bg-black/[0.015]">
+                                        <tr key={course.id} className="border-b border-[var(--dash-border,rgba(0,0,0,0.05))] last:border-0 hover:bg-[var(--dash-hover,rgba(0,0,0,0.015))]">
                                             <td className="px-5 py-3.5">
-                                                <p className="font-medium text-body">{course.title}</p>
-                                                <p className="text-xs text-muted">{course.category || 'Uncategorised'}</p>
+                                                <p className="font-medium text-[var(--dash-text,#23231e)]">{course.title}</p>
+                                                <p className="text-xs text-[var(--dash-muted,#6f6e69)]">{course.category || 'Uncategorised'}</p>
                                             </td>
                                             <td className="px-4 py-3.5"><StatusPill status={course.status} /></td>
-                                            <td className="px-4 py-3.5 font-semibold text-body">{course.enrollments}</td>
-                                            <td className="px-4 py-3.5 text-muted">{course.rating ? course.rating.toFixed(1) : '—'}</td>
-                                            <td className="px-4 py-3.5 text-muted">{course.level || '—'}</td>
+                                            <td className="px-4 py-3.5 font-semibold text-[var(--dash-text,#23231e)]">{course.enrollments}</td>
+                                            <td className="px-4 py-3.5 text-[var(--dash-muted,#6f6e69)]">{course.rating ? course.rating.toFixed(1) : '—'}</td>
+                                            <td className="px-4 py-3.5 text-[var(--dash-muted,#6f6e69)]">{course.level || '—'}</td>
                                             <td className="px-4 py-3.5 text-right">
                                                 <Link href={`/courses/${course.slug}`} className="text-xs font-semibold text-violet hover:underline">View</Link>
                                             </td>
@@ -146,30 +127,30 @@ export default function Instructor({ dashboard, preview = false }) {
                                     ))}
                                 </tbody>
                             </table>
-                            {courses.length === 0 && <p className="py-10 text-center text-sm text-muted">No courses are assigned to you yet.</p>}
+                            {courses.length === 0 && <p className="py-10 text-center text-sm text-[var(--dash-muted,#6f6e69)]">No courses are assigned to you yet.</p>}
                         </div>
                     </Panel>
                 </div>
 
                 <div id="students" className="scroll-mt-24">
                     <Panel title="Recent students" description="Latest learners joining your courses." bodyClassName="p-0">
-                        <ul className="divide-y divide-black/[0.05]">
+                        <ul className="divide-y divide-[var(--dash-border,rgba(0,0,0,0.05))]">
                             {recentEnrollments.map((e) => (
                                 <li key={e.id} className="flex flex-wrap items-center gap-3 px-5 py-3.5">
                                     <Avatar name={e.student} size="sm" />
                                     <div className="min-w-0 flex-1">
-                                        <p className="truncate text-sm font-medium text-body">{e.student}</p>
-                                        <p className="truncate text-xs text-muted">{e.course}</p>
+                                        <p className="truncate text-sm font-medium text-[var(--dash-text,#23231e)]">{e.student}</p>
+                                        <p className="truncate text-xs text-[var(--dash-muted,#6f6e69)]">{e.course}</p>
                                     </div>
                                     <div className="w-32 shrink-0">
                                         <ProgressBar value={e.progress} showLabel />
                                     </div>
                                     <StatusPill status={e.status} />
-                                    <span className="w-20 shrink-0 text-right text-[11px] text-muted">{timeAgo(e.createdAt)}</span>
+                                    <span className="w-20 shrink-0 text-right text-[11px] text-[var(--dash-muted,#6f6e69)]">{timeAgo(e.createdAt)}</span>
                                 </li>
                             ))}
                         </ul>
-                        {recentEnrollments.length === 0 && <p className="py-10 text-center text-sm text-muted">No students yet.</p>}
+                        {recentEnrollments.length === 0 && <p className="py-10 text-center text-sm text-[var(--dash-muted,#6f6e69)]">No students yet.</p>}
                     </Panel>
                 </div>
 
@@ -179,21 +160,16 @@ export default function Instructor({ dashboard, preview = false }) {
                         { label: 'Published courses', value: courses.filter((c) => c.status === 'published').length, icon: BookOpen },
                         { label: 'Active certificates', value: stats[2]?.value ?? 0, icon: Award },
                     ].map((item) => (
-                        <div key={item.label} className="flex items-center gap-3 rounded-2xl border border-black/[0.07] bg-white p-4">
+                        <div key={item.label} className="flex items-center gap-3 rounded-2xl border border-[var(--dash-border,rgba(0,0,0,0.07))] bg-[var(--dash-surface,#fff)] p-4">
                             <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-violet/[0.07] text-violet">
                                 <item.icon className="h-5 w-5" />
                             </span>
                             <div>
-                                <p className="font-display text-lg font-bold text-body">{item.value}</p>
-                                <p className="text-xs text-muted">{item.label}</p>
+                                <p className="font-display text-lg font-bold text-[var(--dash-text,#23231e)]">{item.value}</p>
+                                <p className="text-xs text-[var(--dash-muted,#6f6e69)]">{item.label}</p>
                             </div>
                         </div>
                     ))}
-                </div>
-
-                <div className="flex items-center justify-center gap-2 rounded-2xl border border-black/[0.07] bg-white px-4 py-3 text-xs text-muted">
-                    <GraduationCap className="h-4 w-4 text-violet" />
-                    Student progress updates are reflected here in real time.
                 </div>
             </div>
         </DashboardLayout>
