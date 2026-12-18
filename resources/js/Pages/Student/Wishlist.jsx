@@ -157,7 +157,7 @@ export default function Wishlist({ courses }) {
                                                     disabled={enrolling === course.id}
                                                     className="inline-flex h-9 items-center gap-1 rounded-lg bg-body px-2.5 text-xs font-semibold text-white hover:bg-body/90 disabled:opacity-60"
                                                 >
-                                                    {enrolling === course.id ? 'Enrolling…' : 'Enrol'}
+                                                    {enrolling === course.id ? 'Enrolling…' : 'Enroll'}
                                                 </button>
                                             )}
                                         </div>
