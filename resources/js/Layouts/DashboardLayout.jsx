@@ -421,7 +421,7 @@ export default function DashboardLayout({ children, navigation: customNavigation
         };
 
     return (
-        <div className={`min-h-screen ${isDark ? 'dark' : ''}`} style={{ backgroundColor: 'var(--dash-bg)', ...shellVars }}>
+        <div className={`min-h-screen overflow-x-hidden ${isDark ? 'dark' : ''}`} style={{ backgroundColor: 'var(--dash-bg)', ...shellVars }}>
             <a href="#dashboard-main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[80] focus:rounded-lg focus:bg-body focus:px-3 focus:py-2 focus:text-sm focus:text-white">
                 Skip to content
             </a>
