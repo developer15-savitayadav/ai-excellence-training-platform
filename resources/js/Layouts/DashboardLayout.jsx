@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { isValidElement, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, router, usePage } from '@inertiajs/react';
 import {
     Award,
@@ -93,6 +93,13 @@ function flatItems(groups) {
     return groups.flatMap((g) => g.items.map((i) => ({ ...i, section: g.section })));
 }
 
+function iconComponent(icon) {
+    if (typeof icon === 'function') return icon;
+    if (isValidElement(icon)) return function StaticIcon() { return icon; };
+    if (typeof icon === 'string' || typeof icon === 'number') return function TextIcon() { return <span>{icon}</span>; };
+    return LayoutDashboard;
+}
+
 function isActive(item, pathname) {
     const path = (item.base || item.href.split('#')[0]).split('?')[0];
     if (item.exact) return pathname === path;
@@ -184,7 +191,7 @@ function SidebarContent({ user, groups, pathname, onNavigate, collapsed, onToggl
                         <div className="space-y-1">
                             {group.items.map((item) => {
                                 const active = isActive(item, pathname);
-                                const Icon = item.icon;
+                                const Icon = iconComponent(item.icon);
                                 const showUnread = item.name === 'Notifications' && unread > 0;
                                 return (
                                     <Link
@@ -316,7 +323,7 @@ function CommandPalette({ open, onClose, groups, user }) {
                 </div>
                 <ul className="max-h-[360px] overflow-y-auto p-2">
                     {items.map((item) => {
-                        const Icon = item.icon || LayoutDashboard;
+                        const Icon = iconComponent(item.icon);
                         return (
                             <li key={`${item.kind}-${item.href}-${item.name}`}>
                                 <button
@@ -361,7 +368,7 @@ export default function DashboardLayout({ children, navigation: customNavigation
 
     const groups = useMemo(() => {
         if (customNavigation?.length) {
-            return [{ section: 'Navigation', items: customNavigation.map((item) => ({ ...item, icon: item.icon || LayoutDashboard })) }];
+            return [{ section: 'Navigation', items: customNavigation.map((item) => ({ ...item, icon: iconComponent(item.icon) })) }];
         }
         return navFor(user);
     }, [customNavigation, user]);

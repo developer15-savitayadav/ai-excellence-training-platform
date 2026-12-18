@@ -6,6 +6,13 @@ import { Transition } from '@headlessui/react';
 import { useForm } from '@inertiajs/react';
 import { useRef } from 'react';
 
+const labelClass =
+    '!text-[11px] !font-semibold !uppercase !tracking-[0.12em] !text-[var(--dash-muted)]';
+const inputClass =
+    '!mt-1.5 !block !w-full !min-w-0 !rounded-xl !border-[var(--dash-border)] !bg-[var(--dash-surface)] !px-3.5 !py-2.5 !text-sm !text-[var(--dash-text)] !shadow-none placeholder:!text-[var(--dash-muted)] focus:!border-violet focus:!ring-2 focus:!ring-violet/20';
+const buttonClass =
+    '!h-10 !rounded-xl !border-0 !bg-violet !px-4 !text-sm !font-semibold !normal-case !tracking-normal !text-white hover:!bg-violet/90 focus:!ring-violet/30';
+
 export default function UpdatePasswordForm({ className = '' }) {
     const passwordInput = useRef();
     const currentPasswordInput = useRef();
@@ -45,23 +52,13 @@ export default function UpdatePasswordForm({ className = '' }) {
     };
 
     return (
-        <section className={className}>
-            <header>
-                <h2 className="text-lg font-medium text-gray-900">
-                    Update Password
-                </h2>
-
-                <p className="mt-1 text-sm text-gray-600">
-                    Ensure your account is using a long, random password to stay
-                    secure.
-                </p>
-            </header>
-
-            <form onSubmit={updatePassword} className="mt-6 space-y-6">
-                <div>
+        <section className={`min-w-0 ${className}`}>
+            <form onSubmit={updatePassword} className="min-w-0 space-y-5">
+                <div className="min-w-0">
                     <InputLabel
                         htmlFor="current_password"
-                        value="Current Password"
+                        value="Current password"
+                        className={labelClass}
                     />
 
                     <TextInput
@@ -72,18 +69,22 @@ export default function UpdatePasswordForm({ className = '' }) {
                             setData('current_password', e.target.value)
                         }
                         type="password"
-                        className="mt-1 block w-full"
+                        className={inputClass}
                         autoComplete="current-password"
                     />
 
                     <InputError
                         message={errors.current_password}
-                        className="mt-2"
+                        className="mt-2 !text-danger"
                     />
                 </div>
 
-                <div>
-                    <InputLabel htmlFor="password" value="New Password" />
+                <div className="min-w-0">
+                    <InputLabel
+                        htmlFor="password"
+                        value="New password"
+                        className={labelClass}
+                    />
 
                     <TextInput
                         id="password"
@@ -91,17 +92,21 @@ export default function UpdatePasswordForm({ className = '' }) {
                         value={data.password}
                         onChange={(e) => setData('password', e.target.value)}
                         type="password"
-                        className="mt-1 block w-full"
+                        className={inputClass}
                         autoComplete="new-password"
                     />
 
-                    <InputError message={errors.password} className="mt-2" />
+                    <InputError
+                        message={errors.password}
+                        className="mt-2 !text-danger"
+                    />
                 </div>
 
-                <div>
+                <div className="min-w-0">
                     <InputLabel
                         htmlFor="password_confirmation"
-                        value="Confirm Password"
+                        value="Confirm new password"
+                        className={labelClass}
                     />
 
                     <TextInput
@@ -111,18 +116,20 @@ export default function UpdatePasswordForm({ className = '' }) {
                             setData('password_confirmation', e.target.value)
                         }
                         type="password"
-                        className="mt-1 block w-full"
+                        className={inputClass}
                         autoComplete="new-password"
                     />
 
                     <InputError
                         message={errors.password_confirmation}
-                        className="mt-2"
+                        className="mt-2 !text-danger"
                     />
                 </div>
 
-                <div className="flex items-center gap-4">
-                    <PrimaryButton disabled={processing}>Save</PrimaryButton>
+                <div className="flex flex-wrap items-center gap-3">
+                    <PrimaryButton className={buttonClass} disabled={processing}>
+                        Update password
+                    </PrimaryButton>
 
                     <Transition
                         show={recentlySuccessful}
@@ -131,8 +138,8 @@ export default function UpdatePasswordForm({ className = '' }) {
                         leave="transition ease-in-out"
                         leaveTo="opacity-0"
                     >
-                        <p className="text-sm text-gray-600">
-                            Saved.
+                        <p className="text-sm text-[var(--dash-muted)]">
+                            Password updated.
                         </p>
                     </Transition>
                 </div>
